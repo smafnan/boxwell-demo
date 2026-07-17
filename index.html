@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>boxwell — Appreciation you can actually hold</title>
+<meta name="description" content="Personalized gift boxes for remote teams, packed with care and delivered worldwide. Automated, GDPR-compliant employee gifting all year round.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#f7f1e6;color:#17131c}
+body{font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:#c23e2a}a:hover{color:#e2543e}
+::selection{background:#e8b64c;color:#17131c}
+@keyframes tvbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes tvbSpin{to{transform:rotate(360deg)}}
+@keyframes tvbPulse{0%,100%{transform:translateY(0);opacity:.85}50%{transform:translateY(8px);opacity:.35}}
+@keyframes tvbWiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+#tvbLang button{border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:12px;letter-spacing:.02em;padding:5px 9px;border-radius:999px;transition:background .3s,color .3s}
+
+/* ---- responsive nav ---- */
+.nav-links{display:flex;align-items:center;gap:16px}
+.nav-menu{display:flex;align-items:center;gap:18px;font-size:13.5px;font-weight:600;letter-spacing:.01em}
+.nav-burger{display:none;background:transparent;border:0;cursor:pointer;padding:8px;margin:-2px;border-radius:10px}
+.nav-burger-i,.nav-burger-i::before,.nav-burger-i::after{content:"";display:block;width:22px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .3s ease,opacity .2s ease}
+.nav-burger-i{position:relative}
+.nav-burger-i::before{position:absolute;top:-7px}
+.nav-burger-i::after{position:absolute;top:7px}
+#tvbNav.open .nav-burger-i{background:transparent}
+#tvbNav.open .nav-burger-i::before{transform:translateY(7px) rotate(45deg)}
+#tvbNav.open .nav-burger-i::after{transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:760px){
+  #tvbNav{left:12px !important;right:12px !important;transform:none !important;justify-content:space-between;gap:8px !important;padding:9px 12px 9px 18px !important}
+  .nav-burger{display:block}
+  .nav-links{position:absolute;top:calc(100% + 12px);left:50%;width:min(calc(100vw - 24px),400px);box-sizing:border-box;flex-direction:column;align-items:stretch;gap:14px;background:rgba(23,19,28,.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(247,241,230,.14);border-radius:22px;padding:18px 20px;box-shadow:0 22px 54px rgba(23,19,28,.45);opacity:0;transform:translateX(-50%) translateY(-12px) scale(.98);transform-origin:top center;pointer-events:none;transition:opacity .28s ease,transform .28s ease}
+  #tvbNav.open .nav-links{opacity:1;transform:translateX(-50%) translateY(0) scale(1);pointer-events:auto}
+  .nav-menu{flex-direction:column;align-items:stretch;gap:2px;font-size:16px}
+  #tvbNav .nav-menu a[data-navlink]{color:#f7f1e6 !important;padding:11px 2px;border-bottom:1px solid rgba(247,241,230,.09)}
+  #tvbLang{align-self:flex-start;margin-top:4px}
+  #tvbLang button[aria-pressed="false"]{color:rgba(247,241,230,.75) !important}
+  .nav-cta{text-align:center;margin-top:4px;font-size:15px !important;padding:13px 18px !important}
+}
+
+/* ---- opening animation: a gift being unwrapped ---- */
+#tvbIntro{position:fixed;inset:0;z-index:200;overflow:hidden;background:#f2e8d8;animation:introEnd .01s linear 3.15s forwards}
+@keyframes introEnd{to{visibility:hidden;pointer-events:none}}
+/* two halves of wrapping paper */
+#tvbIntro .ip{position:absolute;top:-2px;bottom:-2px;width:calc(50% + 2px);background:#f2e8d8;background-image:radial-gradient(rgba(23,19,28,.09) 1.6px,transparent 1.6px);background-size:28px 28px;box-shadow:inset 0 0 140px rgba(23,19,28,.10);will-change:transform}
+#tvbIntro .ip::after{content:"";position:absolute;top:0;bottom:0;width:36px;background:#e2543e;box-shadow:0 0 30px rgba(226,84,62,.5)}
+#tvbIntro .ip-l{left:0;transform-origin:left center;animation:introOpenL 1.05s cubic-bezier(.76,0,.24,1) 1.95s forwards}
+#tvbIntro .ip-l::after{right:0}
+#tvbIntro .ip-r{right:0;transform-origin:right center;animation:introOpenR 1.05s cubic-bezier(.76,0,.24,1) 1.95s forwards}
+#tvbIntro .ip-r::after{left:0}
+@keyframes introOpenL{to{transform:translateX(-101%)}}
+@keyframes introOpenR{to{transform:translateX(101%)}}
+/* center: ribbon cross + bow + logo, all lift away just before the paper splits */
+#tvbIntro .ic{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;animation:introHideCenter .5s cubic-bezier(.5,0,.75,0) 1.55s forwards}
+@keyframes introHideCenter{to{opacity:0;transform:translateY(-26px) scale(1.14)}}
+#tvbIntro .ihr{position:absolute;left:50%;top:50%;width:120vw;height:40px;transform:translate(-50%,-50%) scaleX(0);background:#e2543e;box-shadow:0 10px 34px rgba(226,84,62,.32);animation:introRibbon .55s cubic-bezier(.7,0,.3,1) .15s forwards}
+@keyframes introRibbon{to{transform:translate(-50%,-50%) scaleX(1)}}
+#tvbIntro .ibow{position:relative;transform:scale(0) rotate(-12deg);animation:introBow .75s cubic-bezier(.34,1.66,.5,1) .5s forwards}
+@keyframes introBow{to{transform:scale(1) rotate(0)}}
+#tvbIntro .ibow svg{display:block;filter:drop-shadow(0 14px 28px rgba(226,84,62,.42));animation:tvbWiggle 2.6s ease-in-out .95s infinite}
+#tvbIntro .ilogo{opacity:0;transform:translateY(16px);animation:introRise .6s ease .82s forwards}
+#tvbIntro .ilogo img{height:30px;display:block}
+#tvbIntro .itag{opacity:0;transform:translateY(16px);color:#c23e2a;font-weight:700;font-size:12.5px;letter-spacing:.34em;text-transform:uppercase;animation:introRise .6s ease .98s forwards}
+@keyframes introRise{to{opacity:1;transform:translateY(0)}}
+#tvbIntro .isp{position:absolute;color:#e8b64c;font-size:22px;opacity:0;pointer-events:none;animation:introSpark 2.1s ease-in-out infinite}
+@keyframes introSpark{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){
+  #tvbIntro{animation:introEnd .01s linear .55s forwards}
+  #tvbIntro .ip,#tvbIntro .ic,#tvbIntro .ihr,#tvbIntro .ibow,#tvbIntro .ilogo,#tvbIntro .itag,#tvbIntro .isp{animation:introFadeRM .4s ease .1s forwards!important}
+  @keyframes introFadeRM{to{opacity:0}}
+}
+</style>
+</head>
+<body>
+
+<div id="tvbIntro" aria-hidden="true">
+  <div class="ip ip-l"></div>
+  <div class="ip ip-r"></div>
+  <div class="ic">
+    <span class="isp" style="left:28%;top:32%;animation-delay:.2s">✦</span>
+    <span class="isp" style="left:70%;top:28%;animation-delay:.7s">✦</span>
+    <span class="isp" style="left:22%;top:66%;font-size:16px;animation-delay:1.1s">✦</span>
+    <span class="isp" style="left:76%;top:68%;animation-delay:1.5s">✦</span>
+    <span class="isp" style="left:50%;top:20%;font-size:15px;animation-delay:.95s">✦</span>
+    <div class="ihr"></div>
+    <div class="ibow">
+      <svg width="212" height="150" viewBox="0 0 212 150" aria-hidden="true">
+        <path d="M101 74 C 86 104, 74 120, 58 141 L 83 132 C 96 112, 100 96, 105 82 Z" fill="#c23e2a"></path>
+        <path d="M111 74 C 126 104, 138 120, 154 141 L 129 132 C 116 112, 112 96, 107 82 Z" fill="#c23e2a"></path>
+        <path d="M106 76 C 60 39, 6 44, 13 79 C 6 114, 66 113, 106 81 Z" fill="#e2543e"></path>
+        <path d="M106 76 C 152 39, 206 44, 199 79 C 206 114, 146 113, 106 81 Z" fill="#e2543e"></path>
+        <path d="M106 79 C 73 60, 33 61, 25 81 C 40 97, 78 92, 106 82 Z" fill="#c23e2a" opacity=".33"></path>
+        <path d="M106 79 C 139 60, 179 61, 187 81 C 172 97, 134 92, 106 82 Z" fill="#c23e2a" opacity=".33"></path>
+        <rect x="90" y="61" width="32" height="35" rx="9" fill="#e2543e" stroke="#c23e2a" stroke-width="2"></rect>
+        <circle cx="106" cy="78" r="4.5" fill="#e8b64c"></circle>
+      </svg>
+    </div>
+    <div class="ilogo"><img src="uploads/boxwell_logo.svg" alt=""></div>
+    <div class="itag">unwrapping joy</div>
+  </div>
+</div>
+
+<nav id="tvbNav" style="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:18px;padding:10px 12px 10px 22px;border-radius:999px;background:rgba(23,19,28,.55);border:1px solid rgba(247,241,230,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background .5s,border-color .5s,box-shadow .5s">
+  <a href="index.html" class="nav-logo" style="display:flex;align-items:center;text-decoration:none"><img data-navlogo src="uploads/boxwell_logo.svg" alt="boxwell" style="height:20px;display:block;filter:invert(1);transition:filter .5s"></a>
+  <div class="nav-links" id="navLinks">
+    <div class="nav-menu">
+      <a data-navlink data-de="Geschenkboxen" href="Boxes.dc.html" style="color:#f7f1e6;text-decoration:none;transition:color .5s">Gift boxes</a>
+      <a data-navlink data-de="Automatisierung" href="Automation.dc.html" style="color:#f7f1e6;text-decoration:none;transition:color .5s">Automation</a>
+      <a data-navlink data-de="Kontakt" href="Contact.dc.html" style="color:#f7f1e6;text-decoration:none;transition:color .5s">Contact</a>
+    </div>
+    <div id="tvbLang" role="group" aria-label="Language / Sprache" style="display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(247,241,230,.25)">
+      <button type="button" data-lang="en" aria-pressed="true" style="background:#e2543e;color:#fff7ef">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false" style="background:transparent;color:rgba(247,241,230,.7)">DE</button>
+    </div>
+    <a href="Contact.dc.html" class="nav-cta" data-fx="magnet" data-de="Gratis-Demobox" style="background:#e2543e;color:#fff7ef;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(226,84,62,.35)">Free demo box</a>
+  </div>
+  <button class="nav-burger" id="navBurger" data-navlink type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" style="color:#f7f1e6">
+    <span class="nav-burger-i"></span>
+  </button>
+</nav>
+
+<section id="tvbHero" data-screen-label="Hero: unwrap story" style="position:relative;height:560vh;background:#f7f1e6">
+  <div style="position:sticky;top:0;height:100vh;overflow:hidden">
+    <div id="heroDark" style="position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 30%,#241c2e 0%,#17131c 55%,#100d15 100%)">
+      <canvas id="heroDust" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+    </div>
+    <canvas id="boxCanvas" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+    <div id="heroA" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:15vh 6vw 0;gap:22px">
+      <div data-de="Mitarbeitergeschenke · weltweit" style="color:#e8b64c;font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase">Employee gifting · worldwide</div>
+      <h1 data-de="Wertschätzung, die man <span style='color:#e8b64c'>wirklich anfassen</span> kann." style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(42px,6.6vw,96px);line-height:.98;letter-spacing:-.02em;color:#f7f1e6;max-width:14ch;text-wrap:balance">Appreciation you can <span style="color:#e8b64c">actually hold</span>.</h1>
+      <p data-de="Personalisierte Geschenkboxen für Teams überall – mit Sorgfalt gepackt, pünktlich geliefert und noch lange nach dem Call in Erinnerung." style="margin:0;max-width:52ch;color:rgba(247,241,230,.72);font-size:clamp(15px,1.35vw,19px);line-height:1.55;text-wrap:pretty">Personalized gift boxes for teams everywhere, packed with care, delivered on time, remembered long after the call ends.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px">
+        <a href="Contact.dc.html" data-fx="magnet pop" data-de="Gratis-Demobox anfordern" style="background:#e2543e;color:#fff7ef;text-decoration:none;font-weight:700;font-size:16px;padding:16px 28px;border-radius:999px;box-shadow:0 10px 30px rgba(226,84,62,.4)">Get a free demo box</a>
+        <a href="Boxes.dc.html" data-fx="magnet" data-de="Boxen ansehen" style="color:#f7f1e6;text-decoration:none;font-weight:700;font-size:16px;padding:16px 28px;border-radius:999px;border:1.5px solid rgba(247,241,230,.35)">See the boxes</a>
+      </div>
+    </div>
+    <div id="heroCap1" data-de="am Band ziehen…" style="position:absolute;left:0;right:0;bottom:12vh;text-align:center;opacity:0;color:#e8b64c;font-size:15px;letter-spacing:.28em;text-transform:uppercase;font-weight:600">pull the ribbon…</div>
+    <div id="heroCap2" data-de="aufmachen…" style="position:absolute;left:0;right:0;bottom:12vh;text-align:center;opacity:0;color:#e8b64c;font-size:15px;letter-spacing:.28em;text-transform:uppercase;font-weight:600">crack it open…</div>
+    <div id="heroB" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;opacity:0;pointer-events:none;padding:0 6vw">
+      <img src="uploads/boxwell_logo.svg" alt="boxwell" style="width:min(72vw,760px);filter:invert(1) drop-shadow(0 0 34px rgba(232,182,76,.35));display:block">
+      <p data-de="So kommt Wertschätzung an: an echten Haustüren, überall auf der Welt." style="margin:0;max-width:46ch;color:rgba(247,241,230,.75);font-size:clamp(15px,1.4vw,20px);line-height:1.5">This is how appreciation lands: on real doorsteps, all over the world.</p>
+    </div>
+    <div id="heroWhite" style="position:absolute;inset:0;background:#fffdf8;opacity:0;pointer-events:none"></div>
+    <div id="heroHint" style="position:absolute;left:0;right:0;bottom:4vh;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(247,241,230,.55);font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600">
+      <span data-de="scrollen zum Auspacken">scroll to unwrap</span>
+      <span style="display:block;animation:tvbPulse 1.6s ease-in-out infinite;font-size:16px">↓</span>
+    </div>
+  </div>
+</section>
+
+<section id="tvbConvey" data-screen-label="Boxes conveyor" style="position:relative;height:300vh;background:#f7f1e6">
+  <div style="position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:40px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:0 6vw">
+      <div>
+        <div data-de="Die Boxen" style="color:#e2543e;font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px">The boxes</div>
+        <h2 data-de="Boxen, die das Ungesagte aussprechen." style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(32px,4.6vw,62px);line-height:1;letter-spacing:-.02em;max-width:16ch">Boxes that say the quiet part out loud.</h2>
+      </div>
+      <a href="Boxes.dc.html" data-de="Alle 16+ Geschenkboxen →" style="color:#17131c;text-decoration:none;font-weight:700;font-size:15px;border-bottom:2px solid #e8b64c;padding-bottom:4px">All 16+ gift boxes →</a>
+    </div>
+    <div id="convTrack" style="display:flex;gap:26px;padding:0 6vw;align-items:stretch;will-change:transform">
+      <div data-fx="tilt" style="flex:0 0 auto;width:clamp(280px,24vw,360px);background:#fffdf8;border:1px solid rgba(23,19,28,.08);border-radius:28px;padding:16px 16px 22px;box-shadow:0 18px 44px rgba(23,19,28,.07);position:relative">
+        <div style="background:#fff;border-radius:20px;overflow:hidden;height:clamp(220px,30vh,320px)"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjIiIHkyPSIxIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjdlZmRmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWNkOWI0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJ1cmwoI2cpIi8+Cjx0ZXh0IHg9Ijg2IiB5PSIyMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjkiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTYiPuKcpjwvdGV4dD4KPHRleHQgeD0iMTIiIHk9Ijg4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNyIgZmlsbD0iIzE3MTMxYyIgb3BhY2l0eT0iMC4xNiI+4pymPC90ZXh0Pgo8cmVjdCB4PSIzMiIgeT0iNDUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iMjciIHk9IjM4IiB3aWR0aD0iNDYiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iNDciIHk9IjM4IiB3aWR0aD0iNiIgaGVpZ2h0PSIzNyIgZmlsbD0iI2UyNTQzZSIvPgo8cGF0aCBkPSJNNTAgMzggQzQzIDI5IDMyIDMxIDM4IDQxIFoiIGZpbGw9IiNlMjU0M2UiLz4KPHBhdGggZD0iTTUwIDM4IEM1NyAyOSA2OCAzMSA2MiA0MSBaIiBmaWxsPSIjZTI1NDNlIi8+Cjwvc3ZnPg==" alt="Welcome on Board gift box" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+        <div style="position:absolute;top:26px;right:26px;background:#e8b64c;color:#17131c;font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px;transform:rotate(6deg);box-shadow:0 6px 14px rgba(23,19,28,.15)">€34,95</div>
+        <div style="padding:18px 8px 0;display:flex;flex-direction:column;gap:6px">
+          <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:21px">Welcome on Board</div>
+          <div data-de="Der Wow-Moment am ersten Tag." style="color:rgba(23,19,28,.6);font-size:14.5px;line-height:1.5">Day-one wow for new joiners.</div>
+          <a href="#" target="_blank" data-de="Jetzt shoppen →" style="color:#c23e2a;font-weight:700;font-size:14px;text-decoration:none;margin-top:6px">Shop now →</a>
+        </div>
+      </div>
+      <div data-fx="tilt" style="flex:0 0 auto;width:clamp(280px,24vw,360px);background:#fffdf8;border:1px solid rgba(23,19,28,.08);border-radius:28px;padding:16px 16px 22px;box-shadow:0 18px 44px rgba(23,19,28,.07);position:relative;margin-top:34px">
+        <div style="background:#fff;border-radius:20px;overflow:hidden;height:clamp(220px,30vh,320px)"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjIiIHkyPSIxIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjdlN2RlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWVjM2FlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJ1cmwoI2cpIi8+Cjx0ZXh0IHg9Ijg2IiB5PSIyMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjkiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTYiPuKcpjwvdGV4dD4KPHRleHQgeD0iMTIiIHk9Ijg4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNyIgZmlsbD0iIzE3MTMxYyIgb3BhY2l0eT0iMC4xNiI+4pymPC90ZXh0Pgo8cmVjdCB4PSIzMiIgeT0iNDUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iMjciIHk9IjM4IiB3aWR0aD0iNDYiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iNDciIHk9IjM4IiB3aWR0aD0iNiIgaGVpZ2h0PSIzNyIgZmlsbD0iI2UyNTQzZSIvPgo8cGF0aCBkPSJNNTAgMzggQzQzIDI5IDMyIDMxIDM4IDQxIFoiIGZpbGw9IiNlMjU0M2UiLz4KPHBhdGggZD0iTTUwIDM4IEM1NyAyOSA2OCAzMSA2MiA0MSBaIiBmaWxsPSIjZTI1NDNlIi8+Cjwvc3ZnPg==" alt="Focus and Fuel gift box" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+        <div style="position:absolute;top:26px;right:26px;background:#e8b64c;color:#17131c;font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px;transform:rotate(-5deg);box-shadow:0 6px 14px rgba(23,19,28,.15)">€34,95</div>
+        <div style="padding:18px 8px 0;display:flex;flex-direction:column;gap:6px">
+          <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:21px">Focus &amp; Fuel</div>
+          <div data-de="Snacks und Tools für konzentrierte Tage." style="color:rgba(23,19,28,.6);font-size:14.5px;line-height:1.5">Snacks and tools for deep-work days.</div>
+          <a href="#" target="_blank" data-de="Jetzt shoppen →" style="color:#c23e2a;font-weight:700;font-size:14px;text-decoration:none;margin-top:6px">Shop now →</a>
+        </div>
+      </div>
+      <div data-fx="tilt" style="flex:0 0 auto;width:clamp(280px,24vw,360px);background:#fffdf8;border:1px solid rgba(23,19,28,.08);border-radius:28px;padding:16px 16px 22px;box-shadow:0 18px 44px rgba(23,19,28,.07);position:relative">
+        <div style="background:#fff;border-radius:20px;overflow:hidden;height:clamp(220px,30vh,320px)"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjIiIHkyPSIxIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTlmMWVjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYmZlMGQzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJ1cmwoI2cpIi8+Cjx0ZXh0IHg9Ijg2IiB5PSIyMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjkiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTYiPuKcpjwvdGV4dD4KPHRleHQgeD0iMTIiIHk9Ijg4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNyIgZmlsbD0iIzE3MTMxYyIgb3BhY2l0eT0iMC4xNiI+4pymPC90ZXh0Pgo8cmVjdCB4PSIzMiIgeT0iNDUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iMjciIHk9IjM4IiB3aWR0aD0iNDYiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iNDciIHk9IjM4IiB3aWR0aD0iNiIgaGVpZ2h0PSIzNyIgZmlsbD0iI2UyNTQzZSIvPgo8cGF0aCBkPSJNNTAgMzggQzQzIDI5IDMyIDMxIDM4IDQxIFoiIGZpbGw9IiNlMjU0M2UiLz4KPHBhdGggZD0iTTUwIDM4IEM1NyAyOSA2OCAzMSA2MiA0MSBaIiBmaWxsPSIjZTI1NDNlIi8+Cjwvc3ZnPg==" alt="Sense of Belonging gift box" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+        <div style="position:absolute;top:26px;right:26px;background:#e8b64c;color:#17131c;font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px;transform:rotate(4deg);box-shadow:0 6px 14px rgba(23,19,28,.15)">€54,95</div>
+        <div style="padding:18px 8px 0;display:flex;flex-direction:column;gap:6px">
+          <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:21px">Sense of Belonging</div>
+          <div data-de="Für Teams, die räumlich getrennt sind – im Herzen nicht." style="color:rgba(23,19,28,.6);font-size:14.5px;line-height:1.5">For teams miles apart, hearts not.</div>
+          <a href="#" target="_blank" data-de="Jetzt shoppen →" style="color:#c23e2a;font-weight:700;font-size:14px;text-decoration:none;margin-top:6px">Shop now →</a>
+        </div>
+      </div>
+      <div data-fx="tilt" style="flex:0 0 auto;width:clamp(280px,24vw,360px);background:#fffdf8;border:1px solid rgba(23,19,28,.08);border-radius:28px;padding:16px 16px 22px;box-shadow:0 18px 44px rgba(23,19,28,.07);position:relative;margin-top:34px">
+        <div style="background:#fff;border-radius:20px;overflow:hidden;height:clamp(220px,30vh,320px)"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjIiIHkyPSIxIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjZlNmVjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWNjNGQzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJ1cmwoI2cpIi8+Cjx0ZXh0IHg9Ijg2IiB5PSIyMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjkiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTYiPuKcpjwvdGV4dD4KPHRleHQgeD0iMTIiIHk9Ijg4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNyIgZmlsbD0iIzE3MTMxYyIgb3BhY2l0eT0iMC4xNiI+4pymPC90ZXh0Pgo8cmVjdCB4PSIzMiIgeT0iNDUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iMjciIHk9IjM4IiB3aWR0aD0iNDYiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iNDciIHk9IjM4IiB3aWR0aD0iNiIgaGVpZ2h0PSIzNyIgZmlsbD0iI2UyNTQzZSIvPgo8cGF0aCBkPSJNNTAgMzggQzQzIDI5IDMyIDMxIDM4IDQxIFoiIGZpbGw9IiNlMjU0M2UiLz4KPHBhdGggZD0iTTUwIDM4IEM1NyAyOSA2OCAzMSA2MiA0MSBaIiBmaWxsPSIjZTI1NDNlIi8+Cjwvc3ZnPg==" alt="Anniversary Wishes gift box" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+        <div style="position:absolute;top:26px;right:26px;background:#e8b64c;color:#17131c;font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px;transform:rotate(-6deg);box-shadow:0 6px 14px rgba(23,19,28,.15)">€39,95</div>
+        <div style="padding:18px 8px 0;display:flex;flex-direction:column;gap:6px">
+          <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:21px">Anniversary Wishes</div>
+          <div data-de="Jahre voller Arbeit verdienen Konfetti." style="color:rgba(23,19,28,.6);font-size:14.5px;line-height:1.5">Years of work deserve confetti.</div>
+          <a href="#" target="_blank" data-de="Jetzt shoppen →" style="color:#c23e2a;font-weight:700;font-size:14px;text-decoration:none;margin-top:6px">Shop now →</a>
+        </div>
+      </div>
+      <div data-fx="tilt" style="flex:0 0 auto;width:clamp(280px,24vw,360px);background:#17131c;border-radius:28px;padding:16px 16px 22px;box-shadow:0 18px 44px rgba(23,19,28,.15);position:relative">
+        <div style="background:#221b28;border-radius:20px;overflow:hidden;height:clamp(220px,30vh,320px);display:flex;align-items:center;justify-content:center"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGcgc3Ryb2tlPSIjMTQxMDE4IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cmVjdCB4PSIyMiIgeT0iNDQiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0MCIgcng9IjMiLz4KPHJlY3QgeD0iMTYiIHk9IjM0IiB3aWR0aD0iNjgiIGhlaWdodD0iMTIiIHJ4PSIzIi8+CjxsaW5lIHgxPSI1MCIgeTE9IjM0IiB4Mj0iNTAiIHkyPSI4NCIvPjxwYXRoIGQ9Ik01MCAzNCBDNDAgMjAgMjIgMjQgMzQgMzgiLz48cGF0aCBkPSJNNTAgMzQgQzYwIDIwIDc4IDI0IDY2IDM4Ii8+CjwvZz48L3N2Zz4=" alt="Custom branded boxes" style="width:78%;filter:invert(1);opacity:.92;animation:tvbFloat 5s ease-in-out infinite"></div>
+        <div style="padding:18px 8px 0;display:flex;flex-direction:column;gap:6px">
+          <div data-de="Deine Marke, in einer Box" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:21px;color:#f7f1e6">Your brand, in a box</div>
+          <div data-de="Logo, Farben, Inhalt. Ganz deins." style="color:rgba(247,241,230,.6);font-size:14.5px;line-height:1.5">Logo, colors, contents. Fully yours.</div>
+          <a href="Contact.dc.html" data-de="Individuelle Box starten →" style="color:#e8b64c;font-weight:700;font-size:14px;text-decoration:none;margin-top:6px">Start a custom box →</a>
+        </div>
+      </div>
+      <div style="flex:0 0 auto;width:clamp(280px,24vw,360px);background:#e2543e;border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 44px rgba(226,84,62,.28);margin-top:34px">
+        <div data-de="16+ kuratierte Boxen.<br><span style='color:#f2c96b'>Eine für jeden Moment.</span>" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(38px,3.6vw,54px);line-height:1;color:#fff7ef">16+ curated boxes.<br><span style="color:#f2c96b">One for every moment.</span></div>
+        <a href="Boxes.dc.html" data-fx="magnet" data-de="Alle durchstöbern →" style="align-self:flex-start;background:#fff7ef;color:#c23e2a;text-decoration:none;font-weight:700;font-size:15px;padding:14px 24px;border-radius:999px">Browse them all →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Stats stack" style="position:relative;background:#f7f1e6;padding-top:10vh">
+  <div style="text-align:center;padding:0 6vw 8vh">
+    <div data-fx="reveal" data-de="Warum es funktioniert" style="color:#e2543e;font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px">Why it works</div>
+    <h2 data-fx="reveal" data-fx-d="80" data-de="Wertschätzung zahlt sich aus." style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(32px,4.6vw,62px);letter-spacing:-.02em;line-height:1">Appreciation pays for itself.</h2>
+  </div>
+  <div data-stack style="height:112vh;position:relative">
+    <div data-stack-card style="position:sticky;top:7vh;height:86vh;margin:0 4vw;background:#17131c;border-radius:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;overflow:hidden;will-change:transform">
+      <div data-fx="counter" data-to="68" data-suffix="%" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(90px,17vw,270px);line-height:.9;color:#e8b64c;letter-spacing:-.04em">68%</div>
+      <div data-de="weniger Kündigungsabsicht" style="font-size:clamp(18px,2vw,26px);font-weight:700;color:#f7f1e6;max-width:30ch">less intention to quit</div>
+      <div data-de="bei Mitarbeitenden mit positiver Employee Experience · SHRM, 2024" style="color:rgba(247,241,230,.55);font-size:14.5px;max-width:44ch;line-height:1.5;padding:0 24px">among employees with a positive employee experience · SHRM, 2024</div>
+    </div>
+  </div>
+  <div data-stack style="height:112vh;position:relative">
+    <div data-stack-card style="position:sticky;top:7vh;height:86vh;margin:0 4vw;background:#e2543e;border-radius:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;overflow:hidden;will-change:transform">
+      <div data-fx="counter" data-to="5" data-suffix="×" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(90px,17vw,270px);line-height:.9;color:#fff7ef;letter-spacing:-.04em">5×</div>
+      <div data-de="stärkere Verbindung zur Unternehmenskultur" style="font-size:clamp(18px,2vw,26px);font-weight:700;color:#fff7ef;max-width:32ch">stronger connection to company culture</div>
+      <div data-de="wenn Wertschätzung regelmäßig spürbar ist · Gallup &amp; Workhuman, 2023" style="color:rgba(255,247,239,.65);font-size:14.5px;max-width:44ch;line-height:1.5;padding:0 24px">when appreciation is felt regularly · Gallup &amp; Workhuman, 2023</div>
+    </div>
+  </div>
+  <div data-stack style="height:112vh;position:relative">
+    <div data-stack-card style="position:sticky;top:7vh;height:86vh;margin:0 4vw;background:#f2e8d8;background-image:radial-gradient(rgba(23,19,28,.10) 1.5px,transparent 1.5px);background-size:26px 26px;border-radius:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;overflow:hidden;border:1px solid rgba(23,19,28,.08);will-change:transform">
+      <div data-fx="counter" data-to="14" data-suffix="%" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(90px,17vw,270px);line-height:.9;color:#17131c;letter-spacing:-.04em">14%</div>
+      <div data-de="mehr Produktivität" style="font-size:clamp(18px,2vw,26px);font-weight:700;color:#17131c;max-width:30ch">more productivity</div>
+      <div data-de="in Unternehmen mit einer Kultur der Anerkennung · Deloitte, 2023" style="color:rgba(23,19,28,.55);font-size:14.5px;max-width:44ch;line-height:1.5;padding:0 24px">in companies with a culture of recognition · Deloitte, 2023</div>
+    </div>
+  </div>
+</section>
+
+<section id="tvbOrbit" data-screen-label="Occasions orbit" style="position:relative;height:340vh;background:#f7f1e6">
+  <div style="position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+    <div data-de="Für jeden Anlass" style="color:#e2543e;font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase">For every occasion</div>
+    <h2 data-de="Jeder Meilenstein, abgedeckt." style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(30px,4.2vw,56px);letter-spacing:-.02em;text-align:center;line-height:1">Every milestone, covered.</h2>
+    <div id="orbitWheel" style="position:relative;width:min(72vw,680px);height:min(58vh,560px);display:flex;align-items:center;justify-content:center;margin-top:2vh">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmZTBjZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q4YTU4ZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSIzMiIgY3k9IjM4IiByPSIyNCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xMyIvPgo8Y2lyY2xlIGN4PSI3MiIgY3k9IjY0IiByPSIzMCIgZmlsbD0iI2UyNTQzZSIgb3BhY2l0eT0iMC4xMCIvPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjI0IiByPSIxMyIgZmlsbD0iI2U4YjY0YyIgb3BhY2l0eT0iMC4xOCIvPgo8Y2lyY2xlIGN4PSI0NiIgY3k9IjcwIiByPSI5IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjEwIi8+Cjwvc3ZnPg==" alt="Opening a valyou gift box" style="width:clamp(200px,26vw,320px);height:clamp(200px,26vw,320px);object-fit:cover;border-radius:44% 56% 55% 45% / 48% 42% 58% 52%;box-shadow:0 24px 60px rgba(23,19,28,.18);animation:tvbFloat 6s ease-in-out infinite">
+      <div data-chip data-de="Onboarding" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(0deg) translateY(-260px) rotate(0deg);background:#fffdf8;border:1px solid rgba(23,19,28,.1);padding:12px 22px;border-radius:999px;font-weight:700;font-size:clamp(13px,1.2vw,16px);box-shadow:0 10px 24px rgba(23,19,28,.08);will-change:transform">Onboarding</div>
+      <div data-chip data-de="Geburtstage" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(72deg) translateY(-260px) rotate(-72deg);background:#fffdf8;border:1px solid rgba(23,19,28,.1);padding:12px 22px;border-radius:999px;font-weight:700;font-size:clamp(13px,1.2vw,16px);box-shadow:0 10px 24px rgba(23,19,28,.08);will-change:transform">Birthdays</div>
+      <div data-chip data-de="Jubiläen" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(144deg) translateY(-260px) rotate(-144deg);background:#fffdf8;border:1px solid rgba(23,19,28,.1);padding:12px 22px;border-radius:999px;font-weight:700;font-size:clamp(13px,1.2vw,16px);box-shadow:0 10px 24px rgba(23,19,28,.08);will-change:transform">Anniversaries</div>
+      <div data-chip data-de="Große Erfolge" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(216deg) translateY(-260px) rotate(-216deg);background:#fffdf8;border:1px solid rgba(23,19,28,.1);padding:12px 22px;border-radius:999px;font-weight:700;font-size:clamp(13px,1.2vw,16px);box-shadow:0 10px 24px rgba(23,19,28,.08);will-change:transform">Big wins</div>
+      <div data-chip data-de="Einfach so" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(288deg) translateY(-260px) rotate(-288deg);background:#fffdf8;border:1px solid rgba(23,19,28,.1);padding:12px 22px;border-radius:999px;font-weight:700;font-size:clamp(13px,1.2vw,16px);box-shadow:0 10px 24px rgba(23,19,28,.08);will-change:transform">Just because</div>
+    </div>
+    <div style="position:relative;height:64px;width:min(90vw,560px);margin-top:1vh">
+      <div data-blurb data-de="Erste Tage, die sich wie eine Umarmung vom ganzen Team anfühlen." style="position:absolute;inset:0;text-align:center;color:rgba(23,19,28,.65);font-size:clamp(15px,1.4vw,18px);line-height:1.5;opacity:1;transition:opacity .4s,transform .4s">First days that feel like a hug from the whole team.</div>
+      <div data-blurb data-de="Nie wieder einen verpassen. Die Automatisierung denkt daran." style="position:absolute;inset:0;text-align:center;color:rgba(23,19,28,.65);font-size:clamp(15px,1.4vw,18px);line-height:1.5;opacity:0;transition:opacity .4s,transform .4s">Never miss one again. The automation remembers.</div>
+      <div data-blurb data-de="Ob ein Jahr oder zehn – richtig feiern." style="position:absolute;inset:0;text-align:center;color:rgba(23,19,28,.65);font-size:clamp(15px,1.4vw,18px);line-height:1.5;opacity:0;transition:opacity .4s,transform .4s">One year or ten, mark it properly.</div>
+      <div data-blurb data-de="Geliefert, abgeschlossen, gerockt? Ab in die Box." style="position:absolute;inset:0;text-align:center;color:rgba(23,19,28,.65);font-size:clamp(15px,1.4vw,18px);line-height:1.5;opacity:0;transition:opacity .4s,transform .4s">Shipped it, closed it, crushed it? Box it.</div>
+      <div data-blurb data-de="Immer noch der beste Grund überhaupt." style="position:absolute;inset:0;text-align:center;color:rgba(23,19,28,.65);font-size:clamp(15px,1.4vw,18px);line-height:1.5;opacity:0;transition:opacity .4s,transform .4s">Still the best reason there is.</div>
+    </div>
+  </div>
+</section>
+
+<section id="tvbPath" data-screen-label="Automation path" style="position:relative;background:#f7f1e6;padding:14vh 0 10vh">
+  <div style="text-align:center;padding:0 6vw">
+    <div data-fx="reveal" data-de="Automatisierung" style="color:#e2543e;font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px">Automation</div>
+    <h2 data-fx="reveal" data-fx-d="80" data-de="Einmal einrichten. Freude läuft von allein." style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(32px,4.6vw,62px);letter-spacing:-.02em;line-height:1">Set it once. Joy runs on autopilot.</h2>
+    <p data-fx="reveal" data-fx-d="160" data-de="Automatisiertes, DSGVO-konformes Geschenkmanagement das ganze Jahr über. Wir übernehmen es, du erntest den Applaus." style="margin:16px auto 0;max-width:52ch;color:rgba(23,19,28,.6);font-size:clamp(15px,1.35vw,18px);line-height:1.55">Automated, GDPR-compliant gift management all year round. We run it, you take the credit.</p>
+  </div>
+  <div id="pathWrap" style="position:relative;max-width:1200px;margin:4vh auto 0;padding:0 4vw">
+    <svg id="pathSvg" viewBox="0 0 1200 300" style="width:100%;height:auto;display:block;overflow:visible" aria-hidden="true">
+      <path id="pathLine" d="M 30 60 C 260 -10, 420 220, 600 200 S 950 60, 1170 240" fill="none" stroke="#e8b64c" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="none"></path>
+    </svg>
+    <div id="pathBox" style="position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;will-change:transform">
+      <div style="position:absolute;inset:0;background:#e2543e;border-radius:10px;box-shadow:0 10px 22px rgba(226,84,62,.4)"></div>
+      <div style="position:absolute;left:0;right:0;top:-7px;height:12px;background:#c23e2a;border-radius:6px"></div>
+      <div style="position:absolute;left:50%;top:-12px;width:12px;height:12px;margin-left:-6px;background:#e8b64c;border-radius:50%"></div>
+      <div style="position:absolute;left:50%;top:0;bottom:0;width:7px;margin-left:-3.5px;background:#e8b64c;opacity:.9"></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:22px;flex-wrap:wrap;justify-content:center;padding:6vh 6vw 0">
+    <div data-step style="flex:1 1 260px;max-width:340px;background:#fffdf8;border:1px solid rgba(23,19,28,.08);border-radius:26px;padding:26px;opacity:0;transform:translateY(34px) scale(.92);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.34,1.56,.64,1)">
+      <div data-de="01 · EINRICHTUNG" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;color:#e2543e;letter-spacing:.14em">01 · SETUP</div>
+      <div data-de="Ein 20-minütiges Briefing" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;margin-top:8px">One 20-minute briefing</div>
+      <div data-de="Nenn uns deine Anlässe und dein Budget. Wir richten alles für dich ein." style="color:rgba(23,19,28,.6);font-size:15px;line-height:1.55;margin-top:6px">Tell us your occasions and budget. We set everything up for you.</div>
+    </div>
+    <div data-step style="flex:1 1 260px;max-width:340px;background:#fffdf8;border:1px solid rgba(23,19,28,.08);border-radius:26px;padding:26px;opacity:0;transform:translateY(34px) scale(.92);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.34,1.56,.64,1)">
+      <div data-de="02 · OPT-IN" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;color:#e2543e;letter-spacing:.14em">02 · OPT-IN</div>
+      <div data-de="Dein Team sagt Ja" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;margin-top:8px">Your team says yes</div>
+      <div data-de="Self-Service-Profile, DSGVO-saubere Einwilligung. Nur gewünschte Boxen werden verschickt." style="color:rgba(23,19,28,.6);font-size:15px;line-height:1.55;margin-top:6px">Self-service profiles, GDPR-clean consent. Only wanted boxes ship.</div>
+    </div>
+    <div data-step style="flex:1 1 260px;max-width:340px;background:#fffdf8;border:1px solid rgba(23,19,28,.08);border-radius:26px;padding:26px;opacity:0;transform:translateY(34px) scale(.92);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.34,1.56,.64,1)">
+      <div data-de="03 · HAUSTÜR" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;color:#e2543e;letter-spacing:.14em">03 · DOORSTEP</div>
+      <div data-de="Boxen kommen pünktlich an" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;margin-top:8px">Boxes land on time</div>
+      <div data-de="Überall auf der Welt – Reporting und Budgets erledigen wir." style="color:rgba(23,19,28,.6);font-size:15px;line-height:1.55;margin-top:6px">Anywhere on earth, with reports and budgets done for you.</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:5vh"><a href="Automation.dc.html" data-de="So funktioniert die Automatisierung →" style="color:#17131c;text-decoration:none;font-weight:700;font-size:15px;border-bottom:2px solid #e8b64c;padding-bottom:4px">How the automation works →</a></div>
+</section>
+
+<section data-screen-label="Benefits" style="position:relative;background:#f7f1e6;padding:8vh 0 12vh;overflow:hidden">
+  <div style="overflow:hidden;white-space:nowrap;margin-bottom:7vh">
+    <div data-fx="marquee" data-speed="55" style="display:inline-flex;gap:0;will-change:transform">
+      <span data-de="mehr Freude ✦ weniger Admin ✦ null Tabellen ✦ weltweit ✦ DSGVO-sicher&nbsp;✦&nbsp;" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(44px,7vw,110px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(23,19,28,.35);padding-right:40px;white-space:nowrap">more joy ✦ less admin ✦ zero spreadsheets ✦ worldwide ✦ GDPR-proof&nbsp;✦&nbsp;</span>
+      <span aria-hidden="true" data-de="mehr Freude ✦ weniger Admin ✦ null Tabellen ✦ weltweit ✦ DSGVO-sicher&nbsp;✦&nbsp;" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(44px,7vw,110px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(23,19,28,.35);padding-right:40px;white-space:nowrap">more joy ✦ less admin ✦ zero spreadsheets ✦ worldwide ✦ GDPR-proof&nbsp;✦&nbsp;</span>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;padding:0 6vw;max-width:1300px;margin:0 auto">
+    <div data-fx="reveal tilt" data-fx-from="flip" style="background:#fffdf8;border:1px solid rgba(23,19,28,.08);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:14px">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9Ijg4IiBoZWlnaHQ9Ijg4IiByeD0iMjQiIGZpbGw9IiNlMjU0M2UiLz4KPGcgc3Ryb2tlPSIjZmZmN2VmIiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMzAiIHk9IjQ0IiB3aWR0aD0iNDAiIGhlaWdodD0iMjgiIHJ4PSIyIi8+PHJlY3QgeD0iMjYiIHk9IjM2IiB3aWR0aD0iNDgiIGhlaWdodD0iMTAiIHJ4PSIyIi8+PHBhdGggZD0iTTUwIDM2IEw1MCA3MiIvPjwvZz4KPC9zdmc+" alt="" style="height:52px;width:52px;object-fit:contain;align-self:flex-start">
+      <div data-de="HR-Aufwand: nahezu null" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px">HR effort: near zero</div>
+      <div data-de="Listen, Termine, Versand: Die Automatisierung übernimmt die Fleißarbeit." style="color:rgba(23,19,28,.6);font-size:15px;line-height:1.55">Lists, dates, dispatch: automation handles the busywork.</div>
+    </div>
+    <div data-fx="reveal tilt" data-fx-from="flip" data-fx-d="80" style="background:#fffdf8;border:1px solid rgba(23,19,28,.08);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:14px">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9Ijg4IiBoZWlnaHQ9Ijg4IiByeD0iMjQiIGZpbGw9IiNlMjU0M2UiLz4KPGcgc3Ryb2tlPSIjZmZmN2VmIiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTUwIDI2IEw1MCA3NCBNMjYgNTAgTDc0IDUwIE0zNCAzNCBMNjYgNjYgTTY2IDM0IEwzNCA2NiIvPjwvZz4KPC9zdmc+" alt="" style="height:52px;width:52px;object-fit:contain;align-self:flex-start">
+      <div data-de="Spürbare Mitarbeiterbindung" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px">Retention you can feel</div>
+      <div data-de="Zusammenhalt, der an der Haustür ankommt." style="color:rgba(23,19,28,.6);font-size:15px;line-height:1.55">Togetherness that shows up at the front door.</div>
+    </div>
+    <div data-fx="reveal tilt" data-fx-from="flip" data-fx-d="160" style="background:#fffdf8;border:1px solid rgba(23,19,28,.08);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:14px">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9Ijg4IiBoZWlnaHQ9Ijg4IiByeD0iMjQiIGZpbGw9IiNlMjU0M2UiLz4KPGcgc3Ryb2tlPSIjZmZmN2VmIiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTI4IDM4IGg0NCB2MjYgaC0yOCBsLTEwIDEwIHYtMTAgaC02IHoiLz48L2c+Cjwvc3ZnPg==" alt="" style="height:52px;width:52px;object-fit:contain;align-self:flex-start">
+      <div data-de="1:1-Beratung von Mensch zu Mensch" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px">1:1 human advice</div>
+      <div data-de="Jahrelange internationale HR-Erfahrung an deiner Seite." style="color:rgba(23,19,28,.6);font-size:15px;line-height:1.55">Years of international HR experience, on your side.</div>
+    </div>
+    <div data-fx="reveal tilt" data-fx-from="flip" style="background:#fffdf8;border:1px solid rgba(23,19,28,.08);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:14px">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9Ijg4IiBoZWlnaHQ9Ijg4IiByeD0iMjQiIGZpbGw9IiNlMjU0M2UiLz4KPGcgc3Ryb2tlPSIjZmZmN2VmIiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTUwIDcwIEMzMCA1NCAzMCAzNiA0MiAzNiBDNDggMzYgNTAgNDIgNTAgNDIgQzUwIDQyIDUyIDM2IDU4IDM2IEM3MCAzNiA3MCA1NCA1MCA3MCBaIi8+PC9nPgo8L3N2Zz4=" alt="" style="height:52px;width:52px;object-fit:contain;align-self:flex-start">
+      <div data-de="Strahlkraft für die Arbeitgebermarke" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px">Employer-brand glow</div>
+      <div data-de="Wertschätzung, die man sieht – im Team und nach außen." style="color:rgba(23,19,28,.6);font-size:15px;line-height:1.55">Appreciation people see, inside the team and out.</div>
+    </div>
+    <div data-fx="reveal tilt" data-fx-from="flip" data-fx-d="80" style="background:#fffdf8;border:1px solid rgba(23,19,28,.08);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:14px">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9Ijg4IiBoZWlnaHQ9Ijg4IiByeD0iMjQiIGZpbGw9IiNlMjU0M2UiLz4KPGcgc3Ryb2tlPSIjZmZmN2VmIiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iMjIiLz48cGF0aCBkPSJNMjggNTAgTDcyIDUwIE01MCAyOCBDMzggNDAgMzggNjAgNTAgNzIgQzYyIDYwIDYyIDQwIDUwIDI4Ii8+PC9nPgo8L3N2Zz4=" alt="" style="height:52px;width:52px;object-fit:contain;align-self:flex-start">
+      <div data-de="Maßgeschneidert" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px">Made to measure</div>
+      <div data-de="Inhalt, Karten und Design – exakt auf dein Team zugeschnitten." style="color:rgba(23,19,28,.6);font-size:15px;line-height:1.55">Contents, cards and design tailored precisely to your team.</div>
+    </div>
+    <div data-fx="reveal tilt" data-fx-from="flip" data-fx-d="160" style="background:#fffdf8;border:1px solid rgba(23,19,28,.08);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:14px">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9Ijg4IiBoZWlnaHQ9Ijg4IiByeD0iMjQiIGZpbGw9IiNlMjU0M2UiLz4KPGcgc3Ryb2tlPSIjZmZmN2VmIiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iNDAiIGN5PSI0MiIgcj0iOCIvPjxjaXJjbGUgY3g9IjYyIiBjeT0iNDIiIHI9IjgiLz48cGF0aCBkPSJNMjggNzAgYzAtMTAgOC0xNCAxMi0xNCBNNzIgNzAgYzAtMTAgLTgtMTQgLTEyLTE0IE00NiA3MCBjMC04IDgtMTAgNC0xMCBoMCBjLTQgMCA0IDIgNCAxMCIvPjwvZz4KPC9zdmc+" alt="" style="height:52px;width:52px;object-fit:contain;align-self:flex-start">
+      <div data-de="5 oder 500 Personen" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px">5 or 500 people</div>
+      <div data-de="Skaliert ohne Drama, wo immer dein Team wächst." style="color:rgba(23,19,28,.6);font-size:15px;line-height:1.55">Scales without drama, wherever your team grows.</div>
+    </div>
+  </div>
+</section>
+
+<section id="tvbSpar" data-screen-label="Sparring partner" style="position:relative;background:#f7f1e6;padding:10vh 6vw 14vh">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:6vw;max-width:1240px;margin:0 auto;align-items:center">
+    <div style="position:relative;display:flex;align-items:center;justify-content:center;min-height:380px">
+      <div style="position:absolute;width:min(78%,440px);aspect-ratio:1;border:2px dashed rgba(226,84,62,.5);border-radius:50%;animation:tvbSpin 26s linear infinite"></div>
+      <img id="sparImg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VhZGZjZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M5OWY4OCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSIzMiIgY3k9IjM4IiByPSIyNCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xMyIvPgo8Y2lyY2xlIGN4PSI3MiIgY3k9IjY0IiByPSIzMCIgZmlsbD0iI2UyNTQzZSIgb3BhY2l0eT0iMC4xMCIvPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjI0IiByPSIxMyIgZmlsbD0iI2U4YjY0YyIgb3BhY2l0eT0iMC4xOCIvPgo8Y2lyY2xlIGN4PSI0NiIgY3k9IjcwIiByPSI5IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjEwIi8+Cjwvc3ZnPg==" alt="Mara Ellison preparing gift boxes" style="width:min(88%,500px);aspect-ratio:1;object-fit:cover;border-radius:36px;clip-path:circle(18% at 50% 46%);will-change:clip-path">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div data-fx="reveal" data-de="Dein Sparringspartner" style="color:#e2543e;font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase">Your sparring partner</div>
+      <h2 data-fx="reveal" data-fx-d="60" data-de="Mehr als Boxen. Ein Partner für Employee Experience." style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(30px,4vw,54px);letter-spacing:-.02em;line-height:1.04">More than boxes. A partner in employee experience.</h2>
+      <p data-fx="reveal" data-fx-d="120" data-de="In jede Strategie fließt jahrelange internationale HR-Management-Erfahrung: nachhaltige Maßnahmen, die um dein Team herum entstehen – keine Vorlagen." style="margin:0;color:rgba(23,19,28,.62);font-size:clamp(15px,1.35vw,18px);line-height:1.6;max-width:52ch">Years of international HR management experience go into every strategy: sustainable measures shaped around your team, not templates.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px">
+        <div data-fx="reveal" data-fx-from="left" data-fx-d="60" data-de="<span style='width:12px;height:12px;border-radius:50%;background:#e2543e;flex:0 0 auto'></span>Employee Experience &amp; Retention-Strategie" style="display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px"><span style="width:12px;height:12px;border-radius:50%;background:#e2543e;flex:0 0 auto"></span>Employee experience &amp; retention strategy</div>
+        <div data-fx="reveal" data-fx-from="left" data-fx-d="140" data-de="<span style='width:12px;height:12px;border-radius:50%;background:#e8b64c;flex:0 0 auto'></span>Teamkultur &amp; Kommunikation über Distanzen" style="display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px"><span style="width:12px;height:12px;border-radius:50%;background:#e8b64c;flex:0 0 auto"></span>Team culture &amp; communication across distances</div>
+        <div data-fx="reveal" data-fx-from="left" data-fx-d="220" data-de="<span style='width:12px;height:12px;border-radius:50%;background:#3fb8a0;flex:0 0 auto'></span>HR-Sparring für Führung, Wandel &amp; Transformation" style="display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px"><span style="width:12px;height:12px;border-radius:50%;background:#3fb8a0;flex:0 0 auto"></span>HR sparring for leadership, change &amp; transformation</div>
+      </div>
+      <a href="#" target="_blank" data-fx="magnet" data-de="Auf WhatsApp schreiben →" style="align-self:flex-start;margin-top:10px;background:#17131c;color:#f7f1e6;text-decoration:none;font-weight:700;font-size:15px;padding:15px 26px;border-radius:999px">Chat on WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
+<section id="tvbCta" data-screen-label="CTA + footer" style="position:relative;background:#f7f1e6;padding:16vh 6vw 12vh;overflow:hidden">
+  <div data-joy data-fx="parallax" data-speed="-0.35" style="position:absolute;left:4vw;top:6vh;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(80px,16vw,240px);color:transparent;-webkit-text-stroke:1.5px rgba(226,84,62,.3);line-height:1;pointer-events:none">J</div>
+  <div data-joy data-fx="parallax" data-speed="0.28" style="position:absolute;right:8vw;top:2vh;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(80px,16vw,240px);color:transparent;-webkit-text-stroke:1.5px rgba(232,182,76,.45);line-height:1;pointer-events:none">O</div>
+  <div data-joy data-fx="parallax" data-speed="-0.18" style="position:absolute;left:14vw;bottom:4vh;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(80px,16vw,240px);color:transparent;-webkit-text-stroke:1.5px rgba(63,184,160,.4);line-height:1;pointer-events:none">Y</div>
+  <div data-joy data-fx="parallax" data-speed="0.42" style="position:absolute;right:16vw;bottom:8vh;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(80px,16vw,240px);color:transparent;-webkit-text-stroke:1.5px rgba(232,143,176,.45);line-height:1;pointer-events:none">!</div>
+  <div style="position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px">
+    <h2 data-fx="reveal" data-de="Bereit, jemandem den Tag zu versüßen?" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(38px,6vw,88px);letter-spacing:-.02em;line-height:1;max-width:16ch">Ready to make someone's day?</h2>
+    <p data-fx="reveal" data-fx-d="100" data-de="Hol dir eine Gratis-Demobox für dein Team. Keine Haken, nur Schleife." style="margin:0;color:rgba(23,19,28,.6);font-size:clamp(15px,1.4vw,19px);max-width:44ch;line-height:1.55">Get a free demo box for your team. No strings, just ribbon.</p>
+    <a href="Contact.dc.html" data-fx="magnet pop reveal" data-fx-from="pop" data-fx-d="180" data-de="Gratis-Demobox anfordern" style="background:#e2543e;color:#fff7ef;text-decoration:none;font-weight:700;font-size:clamp(16px,1.5vw,20px);padding:20px 38px;border-radius:999px;box-shadow:0 16px 40px rgba(226,84,62,.4)">Get a free demo box</a>
+  </div>
+</section>
+
+<footer style="background:#17131c;border-radius:44px 44px 0 0;padding:8vh 0 5vh;color:#f7f1e6">
+  <div style="overflow:hidden;white-space:nowrap;margin-bottom:7vh;border-bottom:1px solid rgba(247,241,230,.1);padding-bottom:6vh">
+    <div data-fx="marquee" data-speed="40" style="display:inline-flex;will-change:transform">
+      <span data-de="Wertschätzung wird greifbar <span style='color:#e8b64c'>✦</span> Verbindung wird sichtbar <span style='color:#e2543e'>✦</span>&nbsp;" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(32px,4.6vw,68px);color:rgba(247,241,230,.9);white-space:nowrap">appreciation becomes tangible <span style="color:#e8b64c">✦</span> connection becomes visible <span style="color:#e2543e">✦</span>&nbsp;</span>
+      <span aria-hidden="true" data-de="Wertschätzung wird greifbar <span style='color:#e8b64c'>✦</span> Verbindung wird sichtbar <span style='color:#e2543e'>✦</span>&nbsp;" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(32px,4.6vw,68px);color:rgba(247,241,230,.9);white-space:nowrap">appreciation becomes tangible <span style="color:#e8b64c">✦</span> connection becomes visible <span style="color:#e2543e">✦</span>&nbsp;</span>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;padding:0 6vw;max-width:1300px;margin:0 auto">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <img src="uploads/boxwell_logo.svg" alt="boxwell" style="height:30px;width:auto;filter:invert(1);align-self:flex-start">
+      <div data-de="Personalisierte Geschenkboxen für Remote-Teams. Denn Verbindung entsteht, wenn Wertschätzung sichtbar wird." style="color:rgba(247,241,230,.6);font-size:14.5px;line-height:1.6;max-width:30ch">Personalized gift boxes for remote teams. Because connection is created when appreciation becomes visible.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:14.5px">
+      <div data-de="Entdecken" style="font-weight:700;color:#e8b64c;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px">Explore</div>
+      <a href="index.html" data-de="Startseite" style="color:#f7f1e6;text-decoration:none">Home</a>
+      <a href="Boxes.dc.html" data-de="Geschenkboxen" style="color:#f7f1e6;text-decoration:none">Gift boxes</a>
+      <a href="Automation.dc.html" data-de="Automatisierung" style="color:#f7f1e6;text-decoration:none">Automation</a>
+      <a href="Contact.dc.html" data-de="Kontakt" style="color:#f7f1e6;text-decoration:none">Contact</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:14.5px">
+      <div data-de="Rechtliches" style="font-weight:700;color:#e8b64c;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px">Legal</div>
+      <a href="#" target="_blank" data-de="Datenschutz" style="color:rgba(247,241,230,.75);text-decoration:none">Data protection</a>
+      <a href="#" target="_blank" data-de="AGB" style="color:rgba(247,241,230,.75);text-decoration:none">Terms &amp; conditions</a>
+      <a href="#" target="_blank" data-de="Versand" style="color:rgba(247,241,230,.75);text-decoration:none">Shipment</a>
+      <a href="#" target="_blank" data-de="Rücksendung &amp; Erstattung" style="color:rgba(247,241,230,.75);text-decoration:none">Returns &amp; refunds</a>
+      <a href="#" target="_blank" data-de="Impressum" style="color:rgba(247,241,230,.75);text-decoration:none">Imprint</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:14.5px">
+      <div data-de="Sag Hallo" style="font-weight:700;color:#e8b64c;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px">Say hi</div>
+      <a href="#" target="_blank" style="color:#f7f1e6;text-decoration:none">Instagram</a>
+      <a href="#" target="_blank" style="color:#f7f1e6;text-decoration:none">WhatsApp</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <span style="border:1px solid rgba(247,241,230,.2);border-radius:8px;padding:4px 9px;font-size:11.5px;color:rgba(247,241,230,.6)">Visa</span>
+        <span style="border:1px solid rgba(247,241,230,.2);border-radius:8px;padding:4px 9px;font-size:11.5px;color:rgba(247,241,230,.6)">Mastercard</span>
+        <span style="border:1px solid rgba(247,241,230,.2);border-radius:8px;padding:4px 9px;font-size:11.5px;color:rgba(247,241,230,.6)">Apple Pay</span>
+        <span style="border:1px solid rgba(247,241,230,.2);border-radius:8px;padding:4px 9px;font-size:11.5px;color:rgba(247,241,230,.6)">Klarna</span>
+        <span style="border:1px solid rgba(247,241,230,.2);border-radius:8px;padding:4px 9px;font-size:11.5px;color:rgba(247,241,230,.6)">PayPal</span>
+      </div>
+    </div>
+  </div>
+  <div data-de="© 2026 boxwell · Made in Germany, weltweit versandt" style="text-align:center;color:rgba(247,241,230,.4);font-size:13px;margin-top:7vh;padding:0 6vw">© 2026 boxwell · Made in Germany, shipped worldwide</div>
+</footer>
+
+<script type="module">
+// Implemented from Home.dc.html — the DCLogic scroll choreography, ported to run
+// standalone (no x-dc / React harness). Props from the design compile to constants.
+import * as FX from './fx.js';
+
+const motion = 1;      // was props.motion (range 0.4–1.5, default 1)
+const calm = false;    // was props.calmMode
+
+const $ = id => document.getElementById(id);
+
+// ---- opening animation controller ---------------------------------------
+// The unwrap is entirely CSS-driven (so it always reveals, even if JS fails).
+// JS only: locks scroll while it plays, fires a confetti burst exactly when the
+// paper starts to split (synced via animationstart), then cleans up.
+try {
+  const intro = $('tvbIntro');
+  if (intro) {
+    const html = document.documentElement;
+    const prevOverflow = html.style.overflow;
+    try { scrollTo(0, 0); } catch (e) {}
+    html.style.overflow = 'hidden';
+    const done = () => { html.style.overflow = prevOverflow || ''; intro.style.display = 'none'; };
+    setTimeout(done, 3400);                       // safety: always release + remove
+    if (FX.REDUCED) {
+      setTimeout(done, 700);
+    } else {
+      const leftPanel = intro.querySelector('.ip-l');
+      leftPanel.addEventListener('animationstart', () => {
+        html.style.overflow = prevOverflow || '';  // release scroll as it opens
+        const c = FX.confetti();
+        const cx = innerWidth / 2, cy = innerHeight * 0.46;
+        c.popper(cx, cy, 1.7);
+        setTimeout(() => c.burst(cx, cy + 30, { angle: -90, spread: 135, power: 20, count: 150 }), 130);
+      }, { once: true });
+      leftPanel.addEventListener('animationend', done, { once: true });
+    }
+  }
+} catch (e) { console.error('intro', e); }
+
+// ---- i18n: EN/DE language toggle ----------------------------------------
+// Each translatable element carries its German copy in data-de. We capture the
+// original English (data-en) once, then swap innerHTML between the two. The
+// choice persists in localStorage and drives <html lang> + <title>.
+const I18N_TITLE = {
+  en: 'boxwell — Appreciation you can actually hold',
+  de: 'boxwell — Wertschätzung zum Anfassen'
+};
+const i18nEls = [...document.querySelectorAll('[data-de]')];
+i18nEls.forEach(el => { el.dataset.en = el.innerHTML; });
+const langWrap = $('tvbLang');
+const langBtns = [...langWrap.querySelectorAll('[data-lang]')];
+let curLang = 'en';
+let navDark = true;   // hero starts on the dark surface
+
+function styleToggle() {
+  langWrap.style.borderColor = navDark ? 'rgba(247,241,230,.25)' : 'rgba(23,19,28,.16)';
+  langBtns.forEach(b => {
+    const on = b.dataset.lang === curLang;
+    b.style.background = on ? '#e2543e' : 'transparent';
+    b.style.color = on ? '#fff7ef' : (navDark ? 'rgba(247,241,230,.7)' : 'rgba(23,19,28,.55)');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function applyLang(lang) {
+  curLang = lang === 'de' ? 'de' : 'en';
+  i18nEls.forEach(el => { el.innerHTML = curLang === 'de' ? el.dataset.de : el.dataset.en; });
+  document.documentElement.lang = curLang;
+  document.title = I18N_TITLE[curLang];
+  styleToggle();
+  try { localStorage.setItem('tvbLang', curLang); } catch (e) {}
+}
+let saved = 'en';
+try { saved = localStorage.getItem('tvbLang') || 'en'; } catch (e) {}
+applyLang(saved);
+langBtns.forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+
+// ---- mobile nav (hamburger) ----------------------------------------------
+const navEl = $('tvbNav'), burger = $('navBurger');
+if (burger && navEl) {
+  const setOpen = open => { navEl.classList.toggle('open', open); burger.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+  burger.addEventListener('click', e => { e.stopPropagation(); setOpen(!navEl.classList.contains('open')); });
+  navEl.querySelectorAll('.nav-menu a, .nav-cta').forEach(a => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('click', e => { if (navEl.classList.contains('open') && !navEl.contains(e.target)) setOpen(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  addEventListener('resize', () => { if (innerWidth > 760) setOpen(false); });
+}
+
+// ---- optional perf HUD: append ?debug to the URL --------------------------
+if (location.search.includes('debug')) {
+  const hud = document.createElement('div');
+  hud.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:9999;background:rgba(0,0,0,.82);color:#7CFC00;font:12px/1.55 ui-monospace,monospace;padding:9px 11px;border-radius:8px;white-space:pre;pointer-events:none';
+  document.body.appendChild(hud);
+  let fcount = 0; FX.onFrame(() => { fcount++; });
+  let last = performance.now(), lf = 0;
+  setInterval(() => {
+    const now = performance.now();
+    const fps = Math.round((fcount - lf) / ((now - last) / 1000)); lf = fcount; last = now;
+    const b = document.getElementById('boxCanvas');
+    hud.textContent =
+      'fps   ' + fps + '\nperf  ' + FX.perfLevel().toFixed(2) +
+      '\ndpr   ' + devicePixelRatio + '\nview  ' + innerWidth + 'x' + innerHeight +
+      '\nbox   ' + (b ? b.width + 'x' + b.height : '-') +
+      '\nvis   ' + document.visibilityState +
+      '\nerr   ' + (FX.lastError || 'none');
+  }, 500);
+}
+
+const conf = FX.confetti();
+FX.initFX(document, { motion });
+
+// ---- hero: particle gift box story ----
+const hero = $('tvbHero'), heroDark = $('heroDark'), boxCv = $('boxCanvas');
+const A = $('heroA'), B = $('heroB'), c1 = $('heroCap1'), c2 = $('heroCap2'), hint = $('heroHint'), white = $('heroWhite');
+if ($('heroDust')) FX.initDust($('heroDust'), { count: Math.round(70 * motion), color: '242,232,216', alpha: 0.34 });
+const scene = new FX.GiftBoxScene(boxCv, {
+  motion, calm,
+  onBurst: (x, y) => {
+    conf.popper(x, y, 1.3 * motion);
+    setTimeout(() => conf.burst(innerWidth * 0.1, innerHeight * 0.85, { angle: -62, spread: 50, power: 22, count: Math.round(80 * motion) }), 90);
+    setTimeout(() => conf.burst(innerWidth * 0.9, innerHeight * 0.85, { angle: -118, spread: 50, power: 22, count: Math.round(80 * motion) }), 180);
+    setTimeout(() => conf.burst(innerWidth * 0.5, innerHeight * 0.05, { angle: 90, spread: 140, power: 10, count: Math.round(60 * motion) }), 300);
+  }
+});
+let heroP = 0;
+FX.bindScrollProgress(hero, p => {
+  heroP = p;
+  scene.setProgress(p);
+  const r = FX.ramp, sm = FX.smooth;
+  const aOp = 1 - r(p, 0.04, 0.12);
+  A.style.opacity = aOp;
+  A.style.transform = `translateY(${(-sm(r(p, 0.03, 0.14)) * 120).toFixed(1)}px)`;
+  A.style.pointerEvents = aOp < 0.2 ? 'none' : 'auto';
+  hint.style.opacity = 1 - r(p, 0.01, 0.06);
+  c1.style.opacity = r(p, 0.08, 0.14) * (1 - r(p, 0.26, 0.31));
+  c2.style.opacity = r(p, 0.34, 0.4) * (1 - r(p, 0.5, 0.55));
+  const bIn = r(p, 0.58, 0.66), bOut = 1 - r(p, 0.8, 0.86);
+  B.style.opacity = bIn * bOut;
+  B.style.transform = `scale(${(0.12 + 0.88 * sm(r(p, 0.58, 0.79))).toFixed(3)})`; // logo rises out of the open box
+  heroDark.style.opacity = 1 - sm(r(p, 0.86, 0.94));
+  white.style.opacity = (r(p, 0.84, 0.905) * (1 - r(p, 0.95, 1))).toFixed(3);
+}, 'pin');
+
+// nav flips to light surface once the dark hero is gone
+const navIsDark = () => {
+  const r = heroDark.getBoundingClientRect();
+  return r.bottom > 70 && parseFloat(heroDark.style.opacity || '1') > 0.45;
+};
+FX.bindNav($('tvbNav'), navIsDark);
+// keep the language toggle legible across the same dark→light flip
+FX.onFrame(() => {
+  const dark = navIsDark();
+  if (dark === navDark) return;
+  navDark = dark;
+  styleToggle();
+});
+
+// ---- conveyor (horizontal scroll) ----
+const convey = $('tvbConvey'), track = $('convTrack');
+let convMax = 0;
+const sizeConvey = () => {
+  convMax = Math.max(0, track.scrollWidth + innerWidth * 0.12 - innerWidth);
+  convey.style.height = Math.round(innerHeight + convMax) + 'px';
+};
+sizeConvey(); addEventListener('resize', sizeConvey);
+setTimeout(sizeConvey, 800);
+FX.bindScrollProgress(convey, p => {
+  const skew = Math.max(-3, Math.min(3, FX.scrollVel * 0.03));
+  track.style.transform = `translate3d(${(-convMax * p).toFixed(1)}px,0,0) skewX(${(-skew).toFixed(2)}deg)`;
+}, 'pin');
+
+// ---- stats stacking cards ----
+const stacks = [...document.querySelectorAll('[data-stack]')];
+const cards = stacks.map(s => s.querySelector('[data-stack-card]'));
+FX.onFrame(() => {
+  for (let i = 0; i < stacks.length - 1; i++) {
+    const r = stacks[i + 1].getBoundingClientRect();
+    const pn = FX.clamp01((innerHeight - r.top) / innerHeight);
+    cards[i].style.transform = `scale(${(1 - 0.06 * pn).toFixed(3)}) translateY(${(-16 * pn).toFixed(1)}px)`;
+    cards[i].style.filter = `brightness(${(1 - 0.16 * pn).toFixed(3)})`;
+  }
+});
+
+// ---- occasions orbit ----
+const orbit = $('tvbOrbit'), orbitWheel = $('orbitWheel'), chips = [...document.querySelectorAll('[data-chip]')], blurbs = [...document.querySelectorAll('[data-blurb]')];
+let lastActive = -1;
+FX.bindScrollProgress(orbit, p => {
+  const rot = p * 288;
+  // Radius must keep chips INSIDE the wheel so the top/bottom chip can't overlap
+  // the heading or blurb. On big screens the wheel caps at 560px tall (half 280),
+  // so bound R by the wheel's real half-height minus the chip's half-height (~24).
+  const wheelH = orbitWheel ? orbitWheel.clientHeight : innerHeight * 0.58;
+  const R = Math.max(150, Math.min(innerWidth * 0.3, wheelH / 2 - 24));
+  let active = 0, best = 1e9;
+  chips.forEach((ch, i) => {
+    const a = i * 72 - rot;
+    const norm = ((a % 360) + 540) % 360 - 180;
+    const d = Math.abs(norm);
+    if (d < best) { best = d; active = i; }
+    const s = d < 36 ? 1.16 : 1;
+    ch.style.transform = `translate(-50%,-50%) rotate(${a.toFixed(2)}deg) translateY(${-R}px) rotate(${(-a).toFixed(2)}deg) scale(${s})`;
+    const on = d < 36;
+    ch.style.background = on ? '#e2543e' : '#fffdf8';
+    ch.style.color = on ? '#fff7ef' : '#17131c';
+    ch.style.boxShadow = on ? '0 14px 30px rgba(226,84,62,.35)' : '0 10px 24px rgba(23,19,28,.08)';
+  });
+  if (active !== lastActive) {
+    lastActive = active;
+    blurbs.forEach((b, i) => {
+      b.style.opacity = i === active ? '1' : '0';
+      b.style.transform = i === active ? 'translateY(0)' : 'translateY(10px)';
+    });
+  }
+}, 'pin');
+
+// ---- automation path ----
+const pathSec = $('tvbPath'), line = $('pathLine'), pbox = $('pathBox'), wrap = $('pathWrap'), svg = $('pathSvg');
+const L = line.getTotalLength();
+line.style.strokeDasharray = L;
+line.style.strokeDashoffset = L;
+const steps = [...document.querySelectorAll('[data-step]')];
+let prev = null;
+FX.bindScrollProgress(pathSec, p => {
+  const pp = FX.smooth(FX.ramp(p, 0.22, 0.72));
+  line.style.strokeDashoffset = L * (1 - pp);
+  const pt = line.getPointAtLength(L * pp);
+  const f = svg.getBoundingClientRect().width / 1200;
+  const ang = prev ? Math.atan2(pt.y - prev.y, pt.x - prev.x) * 57.3 : 0;
+  prev = { x: pt.x, y: pt.y };
+  pbox.style.transform = `translate(${(pt.x * f).toFixed(1)}px, ${(pt.y * f).toFixed(1)}px) rotate(${(ang * 0.35).toFixed(1)}deg)`;
+  steps.forEach((st, i) => {
+    const on = pp > 0.2 + i * 0.3;
+    st.style.opacity = on ? '1' : '0';
+    st.style.transform = on ? 'translateY(0) scale(1)' : 'translateY(34px) scale(.92)';
+  });
+});
+
+// ---- sparring circle mask reveal ----
+const spar = $('tvbSpar'), sparImg = $('sparImg');
+FX.bindScrollProgress(spar, p => {
+  const k = FX.smooth(FX.ramp(p, 0.16, 0.52));
+  sparImg.style.clipPath = `circle(${(18 + 64 * k).toFixed(1)}% at 50% 46%)`;
+});
+</script>
+</body>
+</html>

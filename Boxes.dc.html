@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#f7f1e6;color:#17131c}
+body{font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:#c23e2a}a:hover{color:#e2543e}
+::selection{background:#e8b64c;color:#17131c}
+@keyframes tvbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes tvbSpin{to{transform:rotate(360deg)}}
+@keyframes tvbSwing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+/* category pills — springy lift + coral fill on hover */
+[data-jump]{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .28s ease,color .28s ease,border-color .28s ease,box-shadow .35s ease}
+[data-jump]:hover{transform:translateY(-5px) scale(1.06);background:#e2543e!important;color:#fff7ef!important;border-color:#e2543e!important;box-shadow:0 14px 30px rgba(226,84,62,.42)}
+[data-jump]:active{transform:translateY(-2px) scale(1.02)}
+[data-jump]:focus-visible{outline:2px solid #e2543e;outline-offset:3px}
+/* responsive nav (CSS-only hamburger) */
+.nav-links{display:flex;align-items:center;gap:18px}
+.nav-menu{display:flex;align-items:center;gap:18px;font-size:13.5px;font-weight:600}
+.nav-toggle-cb{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.nav-burger{display:none;cursor:pointer;padding:8px;margin:-2px;border-radius:10px;line-height:0}
+.nav-burger-i,.nav-burger-i::before,.nav-burger-i::after{content:"";display:block;width:22px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .3s,opacity .2s}
+.nav-burger-i{position:relative}
+.nav-burger-i::before{position:absolute;top:-7px}
+.nav-burger-i::after{position:absolute;top:7px}
+.nav-toggle-cb:checked ~ .nav-burger .nav-burger-i{background:transparent}
+.nav-toggle-cb:checked ~ .nav-burger .nav-burger-i::before{transform:translateY(7px) rotate(45deg)}
+.nav-toggle-cb:checked ~ .nav-burger .nav-burger-i::after{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:760px){
+  #tvbNav{left:12px!important;right:12px!important;transform:none!important;justify-content:space-between;gap:8px!important;padding:9px 12px 9px 18px!important}
+  .nav-burger{display:block}
+  .nav-links{position:absolute;top:calc(100% + 12px);left:50%;width:min(calc(100vw - 24px),400px);box-sizing:border-box;flex-direction:column;align-items:stretch;gap:14px;background:rgba(23,19,28,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(247,241,230,.14);border-radius:22px;padding:18px 20px;box-shadow:0 22px 54px rgba(23,19,28,.45);opacity:0;transform:translateX(-50%) translateY(-12px) scale(.98);transform-origin:top center;pointer-events:none;transition:opacity .28s,transform .28s}
+  .nav-toggle-cb:checked ~ .nav-links{opacity:1;transform:translateX(-50%) translateY(0) scale(1);pointer-events:auto}
+  .nav-menu{flex-direction:column;align-items:stretch;gap:2px;font-size:16px}
+  #tvbNav .nav-menu a{color:#f7f1e6!important;padding:11px 2px;border-bottom:1px solid rgba(247,241,230,.09)!important}
+  .nav-cta{text-align:center;margin-top:4px}
+}
+</style>
+</helmet>
+
+<nav id="tvbNav" style="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:20px;padding:10px 12px 10px 22px;border-radius:999px;background:rgba(247,241,230,.72);border:1px solid rgba(23,19,28,.12);box-shadow:0 12px 32px rgba(23,19,28,.10);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)">
+  <a href="Home.dc.html" style="display:flex;align-items:center;text-decoration:none"><img data-navlogo src="uploads/boxwell_logo.svg" alt="boxwell" style="height:20px;display:block"></a>
+  <input type="checkbox" id="navToggle" class="nav-toggle-cb" aria-label="Toggle menu">
+  <div class="nav-links">
+    <div class="nav-menu">
+      <a data-navlink href="Boxes.dc.html" style="color:#17131c;text-decoration:none;border-bottom:2px solid #e8b64c">Gift boxes</a>
+      <a data-navlink href="Automation.dc.html" style="color:#17131c;text-decoration:none">Automation</a>
+      <a data-navlink href="Contact.dc.html" style="color:#17131c;text-decoration:none">Contact</a>
+    </div>
+    <a href="Contact.dc.html" class="nav-cta" data-fx="magnet" style="background:#e2543e;color:#fff7ef;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(226,84,62,.35)">Free demo box</a>
+  </div>
+  <label for="navToggle" class="nav-burger" style="color:#17131c" aria-label="Open menu"><span class="nav-burger-i"></span></label>
+</nav>
+
+<section data-screen-label="Boxes hero" style="position:relative;min-height:82vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16vh 6vw 6vh;overflow:hidden">
+  <canvas id="dustLight" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+  <div style="position:relative;color:#e2543e;font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px">16+ curated gift boxes</div>
+  <h1 style="position:relative;margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(46px,7.6vw,110px);line-height:1;letter-spacing:-.025em">
+    <span style="display:block;overflow:hidden;padding-bottom:.06em"><span data-line style="display:block;transform:translateY(115%);will-change:transform">Pick a feeling.</span></span>
+    <span style="display:block;overflow:hidden;padding-bottom:.06em"><span data-line style="display:block;transform:translateY(115%);will-change:transform;color:#e2543e">We'll box it.</span></span>
+  </h1>
+  <div style="position:absolute;right:clamp(4vw,12vw,18vw);top:20vh;background:#e8b64c;color:#17131c;font-weight:700;font-size:clamp(12px,1.2vw,15px);padding:10px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(23,19,28,.15);animation:tvbSwing 3.4s ease-in-out infinite;transform-origin:top center">from €29,95</div>
+  <p data-line2 style="position:relative;margin:22px auto 0;max-width:52ch;color:rgba(23,19,28,.6);font-size:clamp(15px,1.4vw,19px);line-height:1.55;opacity:0;transform:translateY(20px)">Curated for real work-life moments, endlessly customizable, shipped worldwide. Every box, three sizes: the essentials, the favorite, the full hug.</p>
+  <div data-line2 style="position:relative;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px;opacity:0;transform:translateY(20px)">
+    <button data-jump data-target="colWelcome" style="cursor:pointer;font-family:inherit;background:#fffdf8;border:1px solid rgba(23,19,28,.12);padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;color:#17131c">Welcome on Board</button>
+    <button data-jump data-target="colFocus" style="cursor:pointer;font-family:inherit;background:#fffdf8;border:1px solid rgba(23,19,28,.12);padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;color:#17131c">Focus &amp; Fuel</button>
+    <button data-jump data-target="colAnniv" style="cursor:pointer;font-family:inherit;background:#fffdf8;border:1px solid rgba(23,19,28,.12);padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;color:#17131c">Anniversary Wishes</button>
+    <button data-jump data-target="colBelong" style="cursor:pointer;font-family:inherit;background:#fffdf8;border:1px solid rgba(23,19,28,.12);padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;color:#17131c">Sense of Belonging</button>
+    <button data-jump data-target="colWell" style="cursor:pointer;font-family:inherit;background:#fffdf8;border:1px solid rgba(23,19,28,.12);padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;color:#17131c">Everyday Wellbeing</button>
+    <button data-jump data-target="colBday" style="cursor:pointer;font-family:inherit;background:#fffdf8;border:1px solid rgba(23,19,28,.12);padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;color:#17131c">Happy Birthday</button>
+  </div>
+</section>
+
+<section id="colWelcome" data-screen-label="Welcome on Board" style="padding:8vh 6vw 4vh">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:5vw;max-width:1240px;margin:0 auto;align-items:center">
+    <div style="overflow:hidden;border-radius:34px;aspect-ratio:4/3.3;position:relative;background:#fff">
+      <img data-fx="parallax" data-speed="0.1" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjIiIHkyPSIxIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjdlZmRmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWNkOWI0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJ1cmwoI2cpIi8+Cjx0ZXh0IHg9Ijg2IiB5PSIyMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjkiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTYiPuKcpjwvdGV4dD4KPHRleHQgeD0iMTIiIHk9Ijg4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNyIgZmlsbD0iIzE3MTMxYyIgb3BhY2l0eT0iMC4xNiI+4pymPC90ZXh0Pgo8cmVjdCB4PSIzMiIgeT0iNDUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iMjciIHk9IjM4IiB3aWR0aD0iNDYiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iNDciIHk9IjM4IiB3aWR0aD0iNiIgaGVpZ2h0PSIzNyIgZmlsbD0iI2UyNTQzZSIvPgo8cGF0aCBkPSJNNTAgMzggQzQzIDI5IDMyIDMxIDM4IDQxIFoiIGZpbGw9IiNlMjU0M2UiLz4KPHBhdGggZD0iTTUwIDM4IEM1NyAyOSA2OCAzMSA2MiA0MSBaIiBmaWxsPSIjZTI1NDNlIi8+Cjwvc3ZnPg==" alt="Welcome on Board box" style="position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover">
+      <div style="position:absolute;left:20px;top:20px;background:#e2543e;color:#fff7ef;font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px">Onboarding</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h2 data-fx="reveal" data-fx-from="right" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(30px,3.8vw,52px);letter-spacing:-.02em;line-height:1.02">Welcome on Board</h2>
+      <p data-fx="reveal" data-fx-from="right" data-fx-d="70" style="margin:0;color:rgba(23,19,28,.6);font-size:clamp(15px,1.3vw,17.5px);line-height:1.55;max-width:48ch">Day one sets the tone. A wow on the doorstep before the first stand-up.</p>
+      <div style="display:flex;flex-direction:column;margin-top:8px">
+        <a data-fx="reveal" data-fx-from="right" data-fx-d="120" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18)"><span style="font-weight:700;font-size:16px">#1 · The essentials</span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€29,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+        <a data-fx="reveal" data-fx-from="right" data-fx-d="180" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18);background:linear-gradient(90deg,rgba(232,182,76,.14),transparent 70%)"><span style="font-weight:700;font-size:16px">#2 · The favorite <span style="background:#e8b64c;color:#17131c;font-size:11px;padding:3px 9px;border-radius:999px;margin-left:8px;letter-spacing:.06em">MOST PICKED</span></span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€34,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+        <a data-fx="reveal" data-fx-from="right" data-fx-d="240" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18)"><span style="font-weight:700;font-size:16px">#3 · The full hug</span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€39,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="colFocus" data-screen-label="Focus and Fuel" style="padding:8vh 6vw 4vh">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:5vw;max-width:1240px;margin:0 auto;align-items:center;direction:rtl">
+    <div style="overflow:hidden;border-radius:34px;aspect-ratio:4/3.3;position:relative;background:#fff;direction:ltr">
+      <img data-fx="parallax" data-speed="-0.1" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjIiIHkyPSIxIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjdlN2RlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWVjM2FlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJ1cmwoI2cpIi8+Cjx0ZXh0IHg9Ijg2IiB5PSIyMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjkiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTYiPuKcpjwvdGV4dD4KPHRleHQgeD0iMTIiIHk9Ijg4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNyIgZmlsbD0iIzE3MTMxYyIgb3BhY2l0eT0iMC4xNiI+4pymPC90ZXh0Pgo8cmVjdCB4PSIzMiIgeT0iNDUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iMjciIHk9IjM4IiB3aWR0aD0iNDYiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iNDciIHk9IjM4IiB3aWR0aD0iNiIgaGVpZ2h0PSIzNyIgZmlsbD0iI2UyNTQzZSIvPgo8cGF0aCBkPSJNNTAgMzggQzQzIDI5IDMyIDMxIDM4IDQxIFoiIGZpbGw9IiNlMjU0M2UiLz4KPHBhdGggZD0iTTUwIDM4IEM1NyAyOSA2OCAzMSA2MiA0MSBaIiBmaWxsPSIjZTI1NDNlIi8+Cjwvc3ZnPg==" alt="Focus and Fuel box" style="position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover">
+      <div style="position:absolute;left:20px;top:20px;background:#3fb8a0;color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px">Deep work</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;direction:ltr">
+      <h2 data-fx="reveal" data-fx-from="left" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(30px,3.8vw,52px);letter-spacing:-.02em;line-height:1.02">Focus &amp; Fuel</h2>
+      <p data-fx="reveal" data-fx-from="left" data-fx-d="70" style="margin:0;color:rgba(23,19,28,.6);font-size:clamp(15px,1.3vw,17.5px);line-height:1.55;max-width:48ch">Snacks and tools for the days when the calendar finally shuts up.</p>
+      <div style="display:flex;flex-direction:column;margin-top:8px">
+        <a data-fx="reveal" data-fx-from="left" data-fx-d="120" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18)"><span style="font-weight:700;font-size:16px">#1 · The essentials</span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€29,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+        <a data-fx="reveal" data-fx-from="left" data-fx-d="180" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18);background:linear-gradient(90deg,rgba(232,182,76,.14),transparent 70%)"><span style="font-weight:700;font-size:16px">#2 · The favorite <span style="background:#e8b64c;color:#17131c;font-size:11px;padding:3px 9px;border-radius:999px;margin-left:8px;letter-spacing:.06em">MOST PICKED</span></span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€34,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+        <a data-fx="reveal" data-fx-from="left" data-fx-d="240" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18)"><span style="font-weight:700;font-size:16px">#3 · The full hug</span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€44,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="colAnniv" data-screen-label="Anniversary Wishes" style="padding:8vh 6vw 4vh">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:5vw;max-width:1240px;margin:0 auto;align-items:center">
+    <div style="overflow:hidden;border-radius:34px;aspect-ratio:4/3.3;position:relative;background:#fff">
+      <img data-fx="parallax" data-speed="0.1" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjIiIHkyPSIxIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjZlNmVjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWNjNGQzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJ1cmwoI2cpIi8+Cjx0ZXh0IHg9Ijg2IiB5PSIyMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjkiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTYiPuKcpjwvdGV4dD4KPHRleHQgeD0iMTIiIHk9Ijg4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNyIgZmlsbD0iIzE3MTMxYyIgb3BhY2l0eT0iMC4xNiI+4pymPC90ZXh0Pgo8cmVjdCB4PSIzMiIgeT0iNDUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iMjciIHk9IjM4IiB3aWR0aD0iNDYiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iNDciIHk9IjM4IiB3aWR0aD0iNiIgaGVpZ2h0PSIzNyIgZmlsbD0iI2UyNTQzZSIvPgo8cGF0aCBkPSJNNTAgMzggQzQzIDI5IDMyIDMxIDM4IDQxIFoiIGZpbGw9IiNlMjU0M2UiLz4KPHBhdGggZD0iTTUwIDM4IEM1NyAyOSA2OCAzMSA2MiA0MSBaIiBmaWxsPSIjZTI1NDNlIi8+Cjwvc3ZnPg==" alt="Anniversary Wishes box" style="position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover">
+      <div style="position:absolute;left:20px;top:20px;background:#e8b64c;color:#17131c;font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px">Milestones</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h2 data-fx="reveal" data-fx-from="right" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(30px,3.8vw,52px);letter-spacing:-.02em;line-height:1.02">Anniversary Wishes</h2>
+      <p data-fx="reveal" data-fx-from="right" data-fx-d="70" style="margin:0;color:rgba(23,19,28,.6);font-size:clamp(15px,1.3vw,17.5px);line-height:1.55;max-width:48ch">One year or ten, years of showing up deserve confetti.</p>
+      <div style="display:flex;flex-direction:column;margin-top:8px">
+        <a data-fx="reveal" data-fx-from="right" data-fx-d="120" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18)"><span style="font-weight:700;font-size:16px">#1 · The essentials</span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€29,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+        <a data-fx="reveal" data-fx-from="right" data-fx-d="180" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18);background:linear-gradient(90deg,rgba(232,182,76,.14),transparent 70%)"><span style="font-weight:700;font-size:16px">#2 · The favorite <span style="background:#e8b64c;color:#17131c;font-size:11px;padding:3px 9px;border-radius:999px;margin-left:8px;letter-spacing:.06em">MOST PICKED</span></span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€39,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+        <a data-fx="reveal" data-fx-from="right" data-fx-d="240" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18)"><span style="font-weight:700;font-size:16px">#3 · The full hug</span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€49,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="colBelong" data-screen-label="Sense of Belonging" style="padding:8vh 6vw 4vh">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:5vw;max-width:1240px;margin:0 auto;align-items:center;direction:rtl">
+    <div style="overflow:hidden;border-radius:34px;aspect-ratio:4/3.3;position:relative;background:#fff;direction:ltr">
+      <img data-fx="parallax" data-speed="-0.1" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjIiIHkyPSIxIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTlmMWVjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYmZlMGQzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJ1cmwoI2cpIi8+Cjx0ZXh0IHg9Ijg2IiB5PSIyMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjkiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTYiPuKcpjwvdGV4dD4KPHRleHQgeD0iMTIiIHk9Ijg4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNyIgZmlsbD0iIzE3MTMxYyIgb3BhY2l0eT0iMC4xNiI+4pymPC90ZXh0Pgo8cmVjdCB4PSIzMiIgeT0iNDUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iMjciIHk9IjM4IiB3aWR0aD0iNDYiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMxNzEzMWMiIG9wYWNpdHk9IjAuMTUiLz4KPHJlY3QgeD0iNDciIHk9IjM4IiB3aWR0aD0iNiIgaGVpZ2h0PSIzNyIgZmlsbD0iI2UyNTQzZSIvPgo8cGF0aCBkPSJNNTAgMzggQzQzIDI5IDMyIDMxIDM4IDQxIFoiIGZpbGw9IiNlMjU0M2UiLz4KPHBhdGggZD0iTTUwIDM4IEM1NyAyOSA2OCAzMSA2MiA0MSBaIiBmaWxsPSIjZTI1NDNlIi8+Cjwvc3ZnPg==" alt="Sense of Belonging box" style="position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover">
+      <div style="position:absolute;left:20px;top:20px;background:#a78bdb;color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px">Remote teams</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;direction:ltr">
+      <h2 data-fx="reveal" data-fx-from="left" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(30px,3.8vw,52px);letter-spacing:-.02em;line-height:1.02">Sense of Belonging</h2>
+      <p data-fx="reveal" data-fx-from="left" data-fx-d="70" style="margin:0;color:rgba(23,19,28,.6);font-size:clamp(15px,1.3vw,17.5px);line-height:1.55;max-width:48ch">For teams miles apart, a reminder that someone's thinking of them.</p>
+      <div style="display:flex;flex-direction:column;margin-top:8px">
+        <a data-fx="reveal" data-fx-from="left" data-fx-d="120" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18)"><span style="font-weight:700;font-size:16px">#1 · The essentials</span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€39,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+        <a data-fx="reveal" data-fx-from="left" data-fx-d="180" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18);background:linear-gradient(90deg,rgba(232,182,76,.14),transparent 70%)"><span style="font-weight:700;font-size:16px">#2 · The favorite <span style="background:#e8b64c;color:#17131c;font-size:11px;padding:3px 9px;border-radius:999px;margin-left:8px;letter-spacing:.06em">MOST PICKED</span></span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€54,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+        <a data-fx="reveal" data-fx-from="left" data-fx-d="240" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18)"><span style="font-weight:700;font-size:16px">#3 · The full hug</span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€69,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="colWell" data-screen-label="Everyday Wellbeing" style="padding:8vh 6vw 4vh">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:5vw;max-width:1240px;margin:0 auto;align-items:center">
+    <div style="overflow:hidden;border-radius:34px;aspect-ratio:4/3.3;position:relative;background:#fff">
+      <img data-fx="parallax" data-speed="0.1" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2U2ZGRkNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M3YTU4ZCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSIzMiIgY3k9IjM4IiByPSIyNCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xMyIvPgo8Y2lyY2xlIGN4PSI3MiIgY3k9IjY0IiByPSIzMCIgZmlsbD0iI2UyNTQzZSIgb3BhY2l0eT0iMC4xMCIvPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjI0IiByPSIxMyIgZmlsbD0iI2U4YjY0YyIgb3BhY2l0eT0iMC4xOCIvPgo8Y2lyY2xlIGN4PSI0NiIgY3k9IjcwIiByPSI5IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjEwIi8+Cjwvc3ZnPg==" alt="Everyday Wellbeing box" style="position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover">
+      <div style="position:absolute;left:20px;top:20px;background:#3fb8a0;color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px">Thank you</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h2 data-fx="reveal" data-fx-from="right" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(30px,3.8vw,52px);letter-spacing:-.02em;line-height:1.02">Everyday Wellbeing</h2>
+      <p data-fx="reveal" data-fx-from="right" data-fx-d="70" style="margin:0;color:rgba(23,19,28,.6);font-size:clamp(15px,1.3vw,17.5px);line-height:1.55;max-width:48ch">Small rituals, big resets, a thank-you for the daily effort.</p>
+      <div style="display:flex;flex-direction:column;margin-top:8px">
+        <a data-fx="reveal" data-fx-from="right" data-fx-d="120" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18)"><span style="font-weight:700;font-size:16px">#1 · The essentials</span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€29,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+        <a data-fx="reveal" data-fx-from="right" data-fx-d="180" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18);background:linear-gradient(90deg,rgba(232,182,76,.14),transparent 70%)"><span style="font-weight:700;font-size:16px">#2 · The favorite <span style="background:#e8b64c;color:#17131c;font-size:11px;padding:3px 9px;border-radius:999px;margin-left:8px;letter-spacing:.06em">MOST PICKED</span></span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€44,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+        <a data-fx="reveal" data-fx-from="right" data-fx-d="240" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18)"><span style="font-weight:700;font-size:16px">#3 · The full hug</span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€49,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="colBday" data-screen-label="Happy Birthday" style="padding:8vh 6vw 4vh">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:5vw;max-width:1240px;margin:0 auto;align-items:center;direction:rtl">
+    <div style="overflow:hidden;border-radius:34px;aspect-ratio:4/3.3;position:relative;background:#fff;direction:ltr">
+      <img data-fx="parallax" data-speed="-0.1" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2U5ZGRkMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2NhYTA4NSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSIzMiIgY3k9IjM4IiByPSIyNCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xMyIvPgo8Y2lyY2xlIGN4PSI3MiIgY3k9IjY0IiByPSIzMCIgZmlsbD0iI2UyNTQzZSIgb3BhY2l0eT0iMC4xMCIvPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjI0IiByPSIxMyIgZmlsbD0iI2U4YjY0YyIgb3BhY2l0eT0iMC4xOCIvPgo8Y2lyY2xlIGN4PSI0NiIgY3k9IjcwIiByPSI5IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjEwIi8+Cjwvc3ZnPg==" alt="Happy Birthday box" style="position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover">
+      <div style="position:absolute;left:20px;top:20px;background:#e88fb0;color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px">Birthdays</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;direction:ltr">
+      <h2 data-fx="reveal" data-fx-from="left" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(30px,3.8vw,52px);letter-spacing:-.02em;line-height:1.02">Happy Birthday</h2>
+      <p data-fx="reveal" data-fx-from="left" data-fx-d="70" style="margin:0;color:rgba(23,19,28,.6);font-size:clamp(15px,1.3vw,17.5px);line-height:1.55;max-width:48ch">Cake not included. Joy is. And the automation never forgets a date.</p>
+      <div style="display:flex;flex-direction:column;margin-top:8px">
+        <div data-fx="reveal" data-fx-from="left" data-fx-d="120" style="display:flex;align-items:center;justify-content:space-between;gap:14px;color:rgba(23,19,28,.45);padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18)"><span style="font-weight:700;font-size:16px">#1 · The essentials</span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;text-decoration:line-through">€44,95</span><span style="background:#17131c;color:#f7f1e6;font-size:11px;padding:4px 10px;border-radius:999px;letter-spacing:.08em">SOLD OUT</span></span></div>
+        <a data-fx="reveal" data-fx-from="left" data-fx-d="180" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18);background:linear-gradient(90deg,rgba(232,182,76,.14),transparent 70%)"><span style="font-weight:700;font-size:16px">#2 · The favorite <span style="background:#e8b64c;color:#17131c;font-size:11px;padding:3px 9px;border-radius:999px;margin-left:8px;letter-spacing:.06em">MOST PICKED</span></span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€49,95</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+        <a data-fx="reveal" data-fx-from="left" data-fx-d="240" href="#" target="_blank" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;color:#17131c;padding:15px 6px;border-bottom:2px dotted rgba(23,19,28,.18)"><span style="font-weight:700;font-size:16px">#3 · The full hug</span><span style="display:flex;align-items:center;gap:14px"><span style="font-weight:700;color:rgba(23,19,28,.55)">€99,00</span><span style="color:#c23e2a;font-weight:700;font-size:14px">Shop →</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Custom box CTA" style="padding:12vh 6vw 6vh">
+  <div style="background:#17131c;border-radius:40px;max-width:1240px;margin:0 auto;padding:clamp(36px,6vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:5vw;align-items:center;overflow:hidden;position:relative">
+    <div style="display:flex;align-items:center;justify-content:center">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGcgc3Ryb2tlPSIjMTQxMDE4IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cmVjdCB4PSIyMiIgeT0iNDQiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0MCIgcng9IjMiLz4KPHJlY3QgeD0iMTYiIHk9IjM0IiB3aWR0aD0iNjgiIGhlaWdodD0iMTIiIHJ4PSIzIi8+Cjx0ZXh0IHg9IjUwIiB5PSI3MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjMwIiBmaWxsPSIjMTQxMDE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4/PC90ZXh0Pgo8L2c+PC9zdmc+" alt="Custom box" style="width:min(72%,320px);filter:invert(1);opacity:.94;animation:tvbFloat 5.5s ease-in-out infinite">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <h2 data-fx="reveal" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(28px,3.6vw,48px);letter-spacing:-.02em;line-height:1.05;color:#f7f1e6">Something else in mind? <span style="color:#e8b64c">We'll build it.</span></h2>
+      <p data-fx="reveal" data-fx-d="80" style="margin:0;color:rgba(247,241,230,.65);font-size:clamp(15px,1.3vw,17.5px);line-height:1.6;max-width:50ch">Your logo, your colors, your contents: from a sticker to a box fully designed in your corporate look. Tax-free options across most of Europe.</p>
+      <div data-fx="reveal" data-fx-d="160" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
+        <a href="#" target="_blank" data-fx="magnet" style="background:#e2543e;color:#fff7ef;text-decoration:none;font-weight:700;font-size:15px;padding:15px 26px;border-radius:999px;box-shadow:0 10px 26px rgba(226,84,62,.4)">Chat on WhatsApp →</a>
+        <a href="Contact.dc.html" data-fx="magnet" style="color:#f7f1e6;text-decoration:none;font-weight:700;font-size:15px;padding:15px 26px;border-radius:999px;border:1.5px solid rgba(247,241,230,.35)">Get a free demo box</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="FAQ" style="padding:8vh 6vw 10vh">
+  <div style="max-width:880px;margin:0 auto">
+    <h2 data-fx="reveal" style="margin:0 0 5vh;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(30px,4.2vw,56px);letter-spacing:-.02em;text-align:center">Good questions, quick answers.</h2>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div data-fx="reveal" data-fx-from="left" style="background:rgba(255,253,248,.75);border:1px solid rgba(23,19,28,.1);border-radius:22px;overflow:hidden;transition:background .4s">
+        <div data-acc-head style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;cursor:pointer;font-weight:700;font-size:clamp(15px,1.35vw,18px)">Can boxes match our corporate design?<span data-acc-ico style="font-size:22px;color:#e2543e;transition:transform .4s;flex:0 0 auto">+</span></div>
+        <div data-acc-body style="display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1)"><div style="overflow:hidden;min-height:0"><div style="padding:0 24px 22px;color:rgba(23,19,28,.62);font-size:15px;line-height:1.6">Yes: from stickers and logos to boxes fully designed in your corporate look. We build them with you so they fit your employee-experience and employer-branding strategy.</div></div></div>
+      </div>
+      <div data-fx="reveal" data-fx-from="right" style="background:rgba(255,253,248,.75);border:1px solid rgba(23,19,28,.1);border-radius:22px;overflow:hidden;transition:background .4s">
+        <div data-acc-head style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;cursor:pointer;font-weight:700;font-size:clamp(15px,1.35vw,18px)">How does worldwide shipping work for remote teams?<span data-acc-ico style="font-size:22px;color:#e2543e;transition:transform .4s;flex:0 0 auto">+</span></div>
+        <div data-acc-body style="display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1)"><div style="overflow:hidden;min-height:0"><div style="padding:0 24px 22px;color:rgba(23,19,28,.62);font-size:15px;line-height:1.6">With our automation, employees opt in and share their address themselves. We ship globally, securely and GDPR-compliant. Ordering directly in your company's name? Then shipping to employees stays on your side for data-protection reasons.</div></div></div>
+      </div>
+      <div data-fx="reveal" data-fx-from="left" style="background:rgba(255,253,248,.75);border:1px solid rgba(23,19,28,.1);border-radius:22px;overflow:hidden;transition:background .4s">
+        <div data-acc-head style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;cursor:pointer;font-weight:700;font-size:clamp(15px,1.35vw,18px)">How long are delivery times?<span data-acc-ico style="font-size:22px;color:#e2543e;transition:transform .4s;flex:0 0 auto">+</span></div>
+        <div data-acc-body style="display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1)"><div style="overflow:hidden;min-height:0"><div style="padding:0 24px 22px;color:rgba(23,19,28,.62);font-size:15px;line-height:1.6">Curated boxes: 5–7 business days. Custom boxes and larger orders: 2–3 weeks lead time. For recurring occasions, automation makes sure everything lands on time.</div></div></div>
+      </div>
+      <div data-fx="reveal" data-fx-from="right" style="background:rgba(255,253,248,.75);border:1px solid rgba(23,19,28,.1);border-radius:22px;overflow:hidden;transition:background .4s">
+        <div data-acc-head style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;cursor:pointer;font-weight:700;font-size:clamp(15px,1.35vw,18px)">Can I customize what's inside?<span data-acc-ico style="font-size:22px;color:#e2543e;transition:transform .4s;flex:0 0 auto">+</span></div>
+        <div data-acc-body style="display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1)"><div style="overflow:hidden;min-height:0"><div style="padding:0 24px 22px;color:rgba(23,19,28,.62);font-size:15px;line-height:1.6">Absolutely. Snacks, premium products, even employee benefits in a box: a quick chat is all it takes to design the right fit for your team.</div></div></div>
+      </div>
+      <div data-fx="reveal" data-fx-from="left" style="background:rgba(255,253,248,.75);border:1px solid rgba(23,19,28,.1);border-radius:22px;overflow:hidden;transition:background .4s">
+        <div data-acc-head style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;cursor:pointer;font-weight:700;font-size:clamp(15px,1.35vw,18px)">Are there tax-free options?<span data-acc-ico style="font-size:22px;color:#e2543e;transition:transform .4s;flex:0 0 auto">+</span></div>
+        <div data-acc-body style="display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1)"><div style="overflow:hidden;min-height:0"><div style="padding:0 24px 22px;color:rgba(23,19,28,.62);font-size:15px;line-height:1.6">Yes, almost everywhere in Europe, depending on whether it's a benefit in kind or a personal occasion like a birthday or anniversary. We'll gladly walk you through the requirements (no individual tax advice, though).</div></div></div>
+      </div>
+      <div data-fx="reveal" data-fx-from="right" style="background:rgba(255,253,248,.75);border:1px solid rgba(23,19,28,.1);border-radius:22px;overflow:hidden;transition:background .4s">
+        <div data-acc-head style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;cursor:pointer;font-weight:700;font-size:clamp(15px,1.35vw,18px)">Do the boxes work for diverse, international teams?<span data-acc-ico style="font-size:22px;color:#e2543e;transition:transform .4s;flex:0 0 auto">+</span></div>
+        <div data-acc-body style="display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1)"><div style="overflow:hidden;min-height:0"><div style="padding:0 24px 22px;color:rgba(23,19,28,.62);font-size:15px;line-height:1.6">Yes. Contents are chosen to suit remote, virtual and diverse workforces: snacks, sustainable products and neutral gift ideas that connect across countries.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Packed by hand" style="position:relative;overflow:hidden;height:70vh">
+  <div id="zoomWrap" style="position:absolute;inset:0;overflow:hidden">
+    <img id="zoomImg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VjZTBjZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2QzYTU4YyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0idXJsKCNnKSIvPgo8Y2lyY2xlIGN4PSIzMiIgY3k9IjM4IiByPSIyNCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xMyIvPgo8Y2lyY2xlIGN4PSI3MiIgY3k9IjY0IiByPSIzMCIgZmlsbD0iI2UyNTQzZSIgb3BhY2l0eT0iMC4xMCIvPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjI0IiByPSIxMyIgZmlsbD0iI2U4YjY0YyIgb3BhY2l0eT0iMC4xOCIvPgo8Y2lyY2xlIGN4PSI0NiIgY3k9IjcwIiByPSI5IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjEwIi8+Cjwvc3ZnPg==" alt="Boxes packed by hand" style="width:100%;height:100%;object-fit:cover;transform:scale(1.16);will-change:transform">
+  </div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,19,28,.05),rgba(23,19,28,.55))"></div>
+  <div style="position:absolute;left:0;right:0;bottom:8vh;text-align:center;color:#f7f1e6;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(26px,3.6vw,50px);letter-spacing:-.02em;padding:0 6vw">Packed by hand. Sent with intent.</div>
+</section>
+
+<footer style="background:#17131c;padding:8vh 0 5vh;color:#f7f1e6">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;padding:0 6vw;max-width:1300px;margin:0 auto">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <img src="uploads/boxwell_logo.svg" alt="boxwell" style="height:30px;width:auto;filter:invert(1);align-self:flex-start">
+      <div style="color:rgba(247,241,230,.6);font-size:14.5px;line-height:1.6;max-width:30ch">Personalized gift boxes for remote teams. Because connection is created when appreciation becomes visible.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:14.5px">
+      <div style="font-weight:700;color:#e8b64c;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px">Explore</div>
+      <a href="Home.dc.html" style="color:#f7f1e6;text-decoration:none">Home</a>
+      <a href="Boxes.dc.html" style="color:#f7f1e6;text-decoration:none">Gift boxes</a>
+      <a href="Automation.dc.html" style="color:#f7f1e6;text-decoration:none">Automation</a>
+      <a href="Contact.dc.html" style="color:#f7f1e6;text-decoration:none">Contact</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:14.5px">
+      <div style="font-weight:700;color:#e8b64c;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px">Legal</div>
+      <a href="#" target="_blank" style="color:rgba(247,241,230,.75);text-decoration:none">Data protection</a>
+      <a href="#" target="_blank" style="color:rgba(247,241,230,.75);text-decoration:none">Terms &amp; conditions</a>
+      <a href="#" target="_blank" style="color:rgba(247,241,230,.75);text-decoration:none">Shipment</a>
+      <a href="#" target="_blank" style="color:rgba(247,241,230,.75);text-decoration:none">Returns &amp; refunds</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:14.5px">
+      <div style="font-weight:700;color:#e8b64c;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px">Say hi</div>
+      <a href="#" target="_blank" style="color:#f7f1e6;text-decoration:none">Instagram</a>
+      <a href="#" target="_blank" style="color:#f7f1e6;text-decoration:none">WhatsApp</a>
+    </div>
+  </div>
+  <div style="text-align:center;color:rgba(247,241,230,.4);font-size:13px;margin-top:7vh;padding:0 6vw">© 2026 boxwell · Made in Germany, shipped worldwide</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;motion&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.4,&quot;max&quot;:1.5,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    const motion = Math.min(1.5, Math.max(0.4, this.props.motion ?? 1));
+    import('./fx.js').then(FX => this.setup(FX, motion)).catch(e => console.error('fx load', e));
+  }
+  setup(FX, motion) {
+    FX.initFX(document, { motion });
+    FX.initDust(document.getElementById('dustLight'), { count: Math.round(46 * motion), color: '226,84,62', alpha: 0.16, size: 2.8 });
+    FX.bindNav(document.getElementById('tvbNav'), () => false);
+    // hero mask-rise intro
+    const lines = [...document.querySelectorAll('[data-line]')];
+    const l2 = [...document.querySelectorAll('[data-line2]')];
+    setTimeout(() => {
+      lines.forEach((l, i) => {
+        l.style.transition = `transform 1.1s cubic-bezier(.22,1,.36,1) ${i * 140}ms`;
+        l.style.transform = 'translateY(0)';
+      });
+      l2.forEach((l, i) => {
+        l.style.transition = `opacity .9s ease ${380 + i * 160}ms, transform .9s cubic-bezier(.22,1,.36,1) ${380 + i * 160}ms`;
+        l.style.opacity = '1'; l.style.transform = 'translateY(0)';
+      });
+    }, 120);
+    if (FX.REDUCED) { lines.concat(l2).forEach(l => { l.style.transition = 'none'; l.style.transform = 'none'; l.style.opacity = '1'; }); }
+    // collection jump chips
+    document.querySelectorAll('[data-jump]').forEach(b => {
+      b.addEventListener('click', () => {
+        const t = document.getElementById(b.dataset.target);
+        if (t) FX.scrollToEl(t, 70);
+      });
+    });
+    // zoom-out photo
+    const zs = document.getElementById('zoomWrap').parentElement, zi = document.getElementById('zoomImg');
+    FX.bindScrollProgress(zs, p => {
+      zi.style.transform = `scale(${(1.18 - 0.18 * FX.smooth(p)).toFixed(4)})`;
+    });
+  }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

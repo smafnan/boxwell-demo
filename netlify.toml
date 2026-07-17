@@ -1,0 +1,8 @@
+[build]
+  # Static site — no build step. Serve the repo root as-is.
+  publish = "."
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"
